@@ -739,11 +739,164 @@
     start();
   }
 
+  // ---------- listen: read the page aloud with the browser's own voice ----------
+  // Lessons read the article; drills read only the prompt, never hints or the sample answer.
+  // Skips videos, quizzes, self-check answers, sources and anything hidden. Charts and tables get a one-line cue.
+  function setupListen() {
+    var synth = window.speechSynthesis;
+    if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') return;
+    var root = KIND === 'drill' ? $('section.prompt') : $('article.lesson');
+    var head = $('.item-head');
+    if (!root || !head) return;
+    try { synth.cancel(); } catch (e) { /* nothing queued */ }
+    var RATE_KEY = 'learninghub.listen.rate';
+    var rate = 1;
+    try { rate = parseFloat(localStorage.getItem(RATE_KEY)) || 1; } catch (e) { /* storage blocked */ }
+
+    function clean(node) {
+      var c = node.cloneNode(true);
+      $$('sup.fn, .term-tip, .sr-only, ul, ol', c).forEach(function (n) { n.parentNode.removeChild(n); });
+      return (c.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+    function tableCue(wrap) {
+      var th = $('th', wrap);
+      return th && /^term$/i.test(th.textContent.trim()) ? 'A table of key terms follows.' : 'A table follows.';
+    }
+    function blocks() {
+      var out = [];
+      $$('h2, h3, h4, p, li, figure.chart, .table-wrap, details.check > summary', root).forEach(function (el) {
+        if (el.closest('[hidden], figure.video')) return;
+        if (el.matches('figure.chart')) {
+          var t = $('.chart-title', el);
+          out.push({ el: el, text: (t ? t.textContent.trim() + '. ' : '') + 'Chart follows.' });
+          return;
+        }
+        if (el.closest('figure.chart')) return;
+        if (el.matches('.table-wrap')) { out.push({ el: el, text: tableCue(el) }); return; }
+        if (el.closest('.table-wrap')) return;
+        if (el.matches('details.check > summary')) { out.push({ el: el, text: clean(el) }); return; }
+        if (el.closest('details.check')) return;          // self-check answers stay silent
+        if (el.tagName === 'P' && el.closest('li')) return; // the list item reads it
+        var text = clean(el);
+        if (text) out.push({ el: el, text: text });
+      });
+      return out;
+    }
+    function sentences(text) {
+      var parts;
+      try { parts = text.split(/(?<=[.!?]["'”’)]?)\s+(?=["'“‘(]?[A-Z0-9$])/); } catch (e) { parts = [text]; }
+      return parts.filter(function (p) { return p.trim(); });
+    }
+    var voice = null;
+    function pickVoice() {
+      var vs = synth.getVoices() || [];
+      var lang = (document.documentElement.lang || 'en').toLowerCase();
+      var en = vs.filter(function (v) { return (v.lang || '').toLowerCase().indexOf(lang.slice(0, 2)) === 0; });
+      voice = en.filter(function (v) { return v.default; })[0] || en.filter(function (v) { return /en[-_]us/i.test(v.lang); })[0] || en[0] || null;
+    }
+    pickVoice();
+    if ('onvoiceschanged' in synth) synth.onvoiceschanged = pickVoice;
+
+    var box = el('div', { cls: 'listen', role: 'group', 'aria-label': 'Listen to this page' });
+    var play = el('button', { type: 'button', cls: 'btn ghost listen-btn', 'aria-pressed': 'false',
+      title: KIND === 'drill' ? 'Read the prompt aloud (never the sample answer)' : 'Read this lesson aloud' },
+      [el('span', { cls: 'listen-ico', 'aria-hidden': 'true' }), el('span', { text: 'Listen' })]);
+    var label = play.lastChild;
+    var stop = el('button', { type: 'button', cls: 'btn ghost listen-stop', text: 'Stop' });
+    stop.hidden = true;
+    var sel = el('select', { 'aria-label': 'Reading speed' });
+    [0.8, 1, 1.25, 1.5].forEach(function (r) {
+      var o = el('option', { value: String(r), text: r + '×' });
+      if (r === rate) o.selected = true;
+      sel.appendChild(o);
+    });
+    if (!sel.value || parseFloat(sel.value) !== rate) { rate = 1; sel.value = '1'; }
+    var speed = el('label', { cls: 'listen-rate' }, ['Speed ', sel]);
+    var status = el('span', { cls: 'meta listen-status', 'aria-live': 'polite' });
+    box.appendChild(play); box.appendChild(stop); box.appendChild(speed); box.appendChild(status);
+    head.parentNode.insertBefore(box, head.nextSibling);
+
+    var list = null, bi = 0, si = 0, parts = [], playing = false, current = null, lit = null;
+    function mark() {
+      if (lit) lit.classList.remove('is-reading');
+      lit = list && list[bi] ? list[bi].el : null;
+      if (!lit) return;
+      lit.classList.add('is-reading');
+      var r = lit.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > window.innerHeight - 20) lit.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    function paint(state) {
+      box.setAttribute('data-state', state);
+      label.textContent = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Listen';
+      play.setAttribute('aria-pressed', state === 'playing' ? 'true' : 'false');
+      stop.hidden = state === 'idle';
+    }
+    function finish(msg) {
+      playing = false; current = null; list = null;
+      if (lit) lit.classList.remove('is-reading');
+      lit = null;
+      paint('idle');
+      status.textContent = msg || '';
+    }
+    function speakNext() {
+      if (!playing) return;
+      while (list && bi < list.length && si >= parts.length) {
+        bi++; si = 0;
+        parts = bi < list.length ? sentences(list[bi].text) : [];
+        if (bi < list.length) mark();
+      }
+      if (!list || bi >= list.length) { finish('Finished.'); return; }
+      var u = new SpeechSynthesisUtterance(parts[si]);
+      u.rate = rate;
+      u.lang = (voice && voice.lang) || document.documentElement.lang || 'en-US';
+      if (voice) u.voice = voice;
+      u.onend = function () { if (current === u) { si++; speakNext(); } };
+      u.onerror = function (e) {
+        if (current !== u || e.error === 'interrupted' || e.error === 'canceled') return;
+        si++; speakNext();
+      };
+      current = u;
+      synth.speak(u);
+    }
+    function restart() {   // cancel what's queued, then pick up at the current sentence
+      current = null;
+      try { synth.cancel(); } catch (e) { /* nothing queued */ }
+      setTimeout(speakNext, 60);
+    }
+    play.addEventListener('click', function () {
+      if (playing) {                       // pause: remember the place, stop the voice
+        playing = false; current = null;
+        try { synth.cancel(); } catch (e) { /* nothing queued */ }
+        paint('paused'); status.textContent = '';
+        return;
+      }
+      if (!list) {
+        list = blocks(); bi = 0; si = 0;
+        if (!list.length) { finish('Nothing to read here.'); return; }
+        parts = sentences(list[0].text);
+        mark();
+      }
+      playing = true; paint('playing'); status.textContent = '';
+      restart();
+    });
+    stop.addEventListener('click', function () {
+      try { synth.cancel(); } catch (e) { /* nothing queued */ }
+      finish('');
+    });
+    sel.addEventListener('change', function () {
+      rate = parseFloat(sel.value) || 1;
+      try { localStorage.setItem(RATE_KEY, String(rate)); } catch (e) { /* storage blocked */ }
+      if (playing) restart();
+    });
+    window.addEventListener('pagehide', function () { try { synth.cancel(); } catch (e) { /* page closing */ } });
+    paint('idle');
+  }
+
   // ---------- boot ----------
   paintCommon();
   if (KIND === 'home') paintHome();
-  if (KIND === 'lesson') { setupLesson(); setupQuiz(); }
-  if (KIND === 'drill') setupDrill();
+  if (KIND === 'lesson') { setupLesson(); setupQuiz(); setupListen(); }
+  if (KIND === 'drill') { setupDrill(); setupListen(); }
   if (KIND === 'review') paintReview();
   if (KIND === 'notes') setupNotes();
   if (KIND === 'glossary') setupFlash();

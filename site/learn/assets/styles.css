@@ -499,3 +499,18 @@ details.coming summary { cursor: pointer; font-weight: 600; color: var(--muted);
 .chart-data .table-wrap { margin-top: .5rem; }
 .chart-data table { font-size: .88rem; font-variant-numeric: tabular-nums; }
 .chart-data td, .chart-data th { min-width: 0; }
+
+/* Listen: the browser reads the lesson (or a drill's prompt) aloud; the block being read is tinted. */
+.listen { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: -.25rem 0 0; }
+.listen .btn { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; font-size: .92rem; border: 1px solid var(--rule-strong); background: var(--paper); }
+.listen .btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.listen-ico { width: 0; height: 0; border-style: solid; border-width: .32rem 0 .32rem .52rem; border-color: transparent transparent transparent currentColor; }
+.listen[data-state="playing"] .listen-ico { width: .55rem; height: .64rem; border: 0; border-left: .18rem solid currentColor; border-right: .18rem solid currentColor; }
+.listen[data-state="playing"] .listen-btn { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-wash); }
+.listen-rate { font-size: .88rem; color: var(--muted); display: inline-flex; align-items: center; gap: .35rem; }
+.listen-rate select { font: inherit; color: var(--ink); padding: .2rem .35rem; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); }
+.listen-status:empty { display: none; }
+.is-reading { background: var(--accent-wash); box-shadow: 0 0 0 .35rem var(--accent-wash); border-radius: 4px; transition: background .2s, box-shadow .2s; }
+figure.is-reading, .table-wrap.is-reading, summary.is-reading { box-shadow: 0 0 0 .35rem var(--accent-wash); }
+@media (prefers-reduced-motion: reduce) { .is-reading { transition: none; } }
+@media print { .listen { display: none; } .is-reading { background: none; box-shadow: none; } }
