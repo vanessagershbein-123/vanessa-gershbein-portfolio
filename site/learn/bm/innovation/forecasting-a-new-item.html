@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting a new item: trial, repeat and cannibalization · Learning Hub</title>
+<meta name="description" content="Build a year-one forecast from trial, repeat and buying rate, and know which inputs usually go wrong.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css?v=1e8b9fe1">
+</head>
+<body data-root="../../" data-page="bm/innovation/forecasting-a-new-item" data-kind="lesson" data-path="bm">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="hub-head">
+  <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Learning Hub</a>
+  <nav aria-label="Learning Hub"><details class="nav-menu" data-nav-menu><summary class="on">Paths</summary><div class="menu"><a href="../../pmm/index.html" class="c-pmm" data-nav="pmm"><span class="path-chip">PMM</span>Product Marketing</a><a href="../../bm/index.html" class="c-bm" aria-current="page" data-nav="bm"><span class="path-chip">Brand</span>Brand Management</a><span class="soon c-pm"><span class="path-chip">PM</span>Product Management<span class="meta">Coming soon</span></span></div></details><details class="nav-menu" data-nav-menu><summary>Skills</summary><div class="menu"><a href="../../skills/index.html">All skills</a><hr><a href="../../skills/business-math.html">Business math</a><a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a><a href="../../skills/research-and-insight.html">Research &amp; insight</a><a href="../../skills/positioning-and-strategy.html">Positioning &amp; strategy</a><a href="../../skills/pricing-and-promotion.html">Pricing &amp; promotion</a><a href="../../skills/writing-and-storytelling.html">Writing &amp; storytelling</a><a href="../../skills/interviews-and-career.html">Interviews &amp; career</a></div></details><a href="../../review.html" data-nav="review">Review<span class="due-count" data-due-count hidden></span></a><a href="../../notes.html" data-nav="notes">Notes</a><a href="../../glossary.html" data-nav="glossary">Glossary</a><a href="../../roadmap.html" data-nav="roadmap">What&#x27;s coming</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Learning Hub</a> <a href="../../bm/index.html">Brand Management</a> <a href="../../bm/innovation/index.html">Innovation &amp; launch</a> <span>6.2</span></nav>
+<div class="item-layout">
+  <div class="item-main">
+    <header class="item-head c-bm">
+      <h1>Forecasting a new item: trial, repeat and cannibalization</h1>
+      <p class="item-meta"><span class="path-chip">Brand</span><span>Lesson 6.2</span><span>15 min</span></p>
+      <p class="goal"><strong>Goal:</strong> Build a year-one forecast from trial, repeat and buying rate, and know which inputs usually go wrong.</p>
+      <p class="skill-chips"><span class="label-s">Skills:</span> <a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a><a href="../../skills/business-math.html">Business math</a></p>
+    </header>
+    
+<article class="lesson prose">
+  <p>Kendamil, a U.K. infant formula brand, was the No. 1 new food product on Circana's 2025 Pacesetters list, with $303 million in launch-year sales<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>. Measured against all consumers, trial looked tiny. The Shelby Report, covering Circana's findings, said fewer than 1% of consumers tried Kendamil in year one, but three quarters of them bought it again, reflecting how often a newborn feeds and a formula that doesn't cause digestive issues<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>.</p>
+<p>PRIME Hydration ranked No. 2 among the food and beverage launches on Circana's 2023 list<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>. In the U.K., Prime's subsidiary went from a standing start to £112 million in turnover in a single year after launching in June 2022. Its 2024 turnover then fell 71% to £32.9 million, and retailers had been cutting prices to clear stock, The Grocer reported<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup>. In the U.S., its bottler Refresco sued in 2024, saying Prime had agreed to a three-year deal for 55.5 million cases, and blamed falling sales on "fading social media buzz"<sup class="fn"><a href="#src-4" aria-label="Source 4">4</a></sup>.</p>
+<p>Two launches, two shapes. Kendamil reached a sliver of all consumers, which makes sense when only families with a baby buy formula, and won huge repeat from a product they buy constantly. Prime's launch was huge, then sales slid in a way that suggests far fewer people kept buying. A forecast built on Prime's launch months would have badly overbuilt.</p>
+<h2>Words to know</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means</th>
+<th>A quick example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trial</td>
+<td>A household's first purchase of a new product</td>
+<td>1.8 million households try it</td>
+</tr>
+<tr>
+<td>Trial rate</td>
+<td>The share of target households that buy it at least once</td>
+<td>5% of category buyers</td>
+</tr>
+<tr>
+<td>Repeat rate</td>
+<td>The share of triers who buy it again</td>
+<td>35% of triers come back</td>
+</tr>
+<tr>
+<td>Buying rate</td>
+<td>How many more times repeat buyers buy in a period</td>
+<td>Three more boxes a year</td>
+</tr>
+<tr>
+<td>Volumetric forecast</td>
+<td>A model that turns a concept test and a marketing plan into a sales forecast</td>
+<td>A year-one forecast in units and dollars</td>
+</tr>
+<tr>
+<td>Purchase intent</td>
+<td>What people say in a survey they'll buy</td>
+<td>"Definitely would buy"</td>
+</tr>
+<tr>
+<td>Incremental sales</td>
+<td>Sales that wouldn't have happened without the launch</td>
+<td>Sales won from rivals or from new buyers</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The forecast in one line</h2>
+<p>Forecasters split a new product's sales into pieces. A classic forecasting model, built with the research firm Information Resources Inc., breaks new product sales into trial, first repeat and additional repeat, and models each one separately<sup class="fn"><a href="#src-5" aria-label="Source 5">5</a></sup>.</p>
+<p>In plain terms, year-one volume comes from two groups: people trying it, and people coming back:</p>
+<ul>
+<li><strong>Trial households</strong> = target households × awareness × distribution × the share of aware households who can find it and try it</li>
+<li><strong>Year-one units</strong> = (trial households × units at first purchase) + (trial households × <span class="term" tabindex="0" aria-describedby="term-1">repeat rate<span class="term-tip" role="tooltip" id="term-1">The share of buyers who come back to buy again.</span></span> × repeat purchases per repeater)</li>
+</ul>
+<p>Awareness and distribution multiply, so a gap in either one caps trial. If only 60% of shoppers can find the item, at most 60% of the aware households can try it.</p>
+<h2>The math: two launches, two shapes</h2>
+<p><em>An illustration with made-up numbers.</em></p>
+<p>Launch A gets tried by 2,000,000 households, but only 15% buy again, twice more each. Launch B gets tried by 300,000 households, and 70% buy again, 12 more times each.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Launch A</th>
+<th>Launch B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trial units</td>
+<td>2,000,000</td>
+<td>300,000</td>
+</tr>
+<tr>
+<td>Repeat units</td>
+<td>2,000,000 × 15% × 2 = 600,000</td>
+<td>300,000 × 70% × 12 = 2,520,000</td>
+</tr>
+<tr>
+<td><strong>Year-one units</strong></td>
+<td><strong>2,600,000</strong></td>
+<td><strong>2,820,000</strong></td>
+</tr>
+<tr>
+<td>Year two, from repeaters alone</td>
+<td>300,000 × 2 = 600,000</td>
+<td>210,000 × 12 = 2,520,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The formula:</strong> units = trial households + (trial households × repeat rate × repeat purchases).</p>
+<p><strong>Why it works:</strong> trial happens once per household. Repeat keeps coming. A launch built on repeat holds its volume into year two, while one built on trial has to keep finding new people.</p>
+<p><strong>The common mistake:</strong> reading the launch months as the run rate. Most of Launch A's early volume is one-time trial that won't come back.</p>
+<h2>Where forecasts go wrong</h2>
+<p><strong>What people say isn't what they do.</strong> In NIQ's research on European launches, 76% of triers said they'd buy again, but actual repeat rates are typically much lower. One in three launches reached 1% of households, and 17% combined strong trial with strong repeat. In Italy, the average launch slightly passed 1% of households in year one, and about 30% of triers bought again. Even the launches that beat their category on trial and repeat got 86% of their sales from existing demand, with 14% from real category growth<sup class="fn"><a href="#src-6" aria-label="Source 6">6</a></sup>.</p>
+<p><strong>The plan doesn't happen as written.</strong> In NIQ's study of 80 marketing plans run through its BASES forecasting system, 75% were off from actual delivery by more than 10%, in one direction or the other, with an average gap of around 30%. Year two is harder still: 51% of innovations grew in their second year, and once a product starts to fall, 60% of <span class="term" tabindex="0" aria-describedby="term-2">restages<span class="term-tip" role="tooltip" id="term-2">Relaunching a struggling product with a new pack, recipe or message.</span></span> fail to bring it back<sup class="fn"><a href="#src-6" aria-label="Source 6">6</a></sup>.</p>
+<p><strong>Trial isn't finished at year-end.</strong> Circana's research, as reported by The Shelby Report, shows more than 30% of a new product's trial potential keeps building in the second year and beyond<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>.</p>
+<p>Put those together: discount what people say, stress-test the marketing plan's awareness and distribution, and forecast year two separately, from repeat.</p>
+<p>In this Startup <span class="term" tabindex="0" aria-describedby="term-3">CPG<span class="term-tip" role="tooltip" id="term-3">Consumer packaged goods: everyday products like food, drinks, cleaning supplies and personal care items.</span></span> webinar, Erica Harrison and Ellie Carrow of NIQ walk through how to stage concept and product testing so you don't overspend early, using a real case that failed twice before it found the right buyer, then how a forecast comes together.</p>
+<figure class="video" data-video="K5q_lwQzgBQ" data-start="1797" data-title="What to build next: smarter innovation decisions with NielsenIQ"><a class="video-link" href="https://www.youtube.com/watch?v=K5q_lwQzgBQ&amp;t=1797s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/K5q_lwQzgBQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span><span class="sr-only">Play video: What to build next: smarter innovation decisions with NielsenIQ</span></a><figcaption><span class="video-title">What to build next: smarter innovation decisions with NielsenIQ</span> <span class="meta">Startup CPG, Jun 2026 · 53 min · starts at 29:57 · YouTube</span></figcaption></figure>
+<h2>In an interview</h2>
+<p>Build the forecast from its drivers: households × awareness × distribution × trial, then repeat × <span class="term" tabindex="0" aria-describedby="term-4">buying rate<span class="term-tip" role="tooltip" id="term-4">What each buying household spends on you in a period.</span></span>. Say which assumption is shakiest, usually repeat, and how you'd check it in the first 13 weeks.</p>
+<details class="check">
+<summary>Self-check: A new protein bar sells big in its first month, mostly to first-time buyers. The team wants to triple production. What do you ask first?</summary>
+<p>How many of those buyers are coming back, and how often. If most of the volume is trial, the first month isn't the run rate. Check repeat in <span class="term" tabindex="0" aria-describedby="term-5">household panel<span class="term-tip" role="tooltip" id="term-5">A large sample of households that record what they buy, so you can follow the same buyers over time.</span></span> data before committing to capacity, and plan production in steps tied to the repeat you actually see.</p>
+</details>
+</article>
+<section class="check" data-quiz="bm/innovation/forecasting-a-new-item" aria-labelledby="check-h"><h2 id="check-h">Check your understanding</h2><p class="meta" data-quiz-score>4 questions. Pick an answer to see if you're right.</p><ol class="quiz"><li class="q" data-correct="0"><fieldset><legend>There are 6 million target households. 40% will be aware of your launch, it'll be in stores covering 50% of where they shop, and 20% of those who are aware and can find it will try it. How many trial households is that?</legend><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q1" value="0"><span>240,000</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q1" value="1"><span>480,000</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q1" value="2"><span>1.2 million</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q1" value="3"><span>2.4 million</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>240,000.</strong> 6M × 40% × 50% × 20% = 240,000. The 480,000 answer forgets distribution: only half the aware households can find it.</p></details></li><li class="q" data-correct="0"><fieldset><legend>Which number best tells you whether a launch will still be growing in year two?</legend><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q2" value="0"><span>The repeat rate</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q2" value="1"><span>Year-one trial</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q2" value="2"><span>The number of flavors launched</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q2" value="3"><span>Launch advertising spend</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>The repeat rate.</strong> Trial happens once. Repeat is what's left when the launch spending fades.</p></details></li><li class="q" data-correct="0"><fieldset><legend>In a survey, 85% of people who tried your product say they'll buy it again. How should you use that?</legend><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q3" value="0"><span>Discount it, since stated repurchase intent runs well above actual repeat</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q3" value="1"><span>Use it as the repeat rate</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q3" value="2"><span>Use it as the trial rate</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q3" value="3"><span>Ignore it, since surveys are useless</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Discount it, since stated repurchase intent runs well above actual repeat.</strong> What people say overstates what they do. Forecasting models calibrate survey answers down against real purchase data.</p></details></li><li class="q" data-correct="0"><fieldset><legend>Two launches each sold 1 million units in year one. For Launch X, 900,000 of those were first purchases. For Launch Y, 200,000 were. Which is the safer bet for year two?</legend><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q4" value="0"><span>Launch Y, because most of its volume comes from people buying again</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q4" value="1"><span>Launch X, because it reached more households</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q4" value="2"><span>They're the same, since year-one units are equal</span></label><label class="opt"><input type="radio" autocomplete="off" name="bm-innovation-forecasting-a-new-item-q4" value="3"><span>Launch X, because trial always turns into repeat</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Launch Y, because most of its volume comes from people buying again.</strong> Y's volume is mostly repeat, which carries into year two. X still has to find new triers to stand still.</p></details></li></ol></section>
+<section class="lesson-done" aria-label="Finish this lesson">
+  <button type="button" class="btn big" data-mark-done="bm/innovation/forecasting-a-new-item">Mark as read</button>
+  <details class="note-box"><summary>Add a note</summary>
+    <label class="sr-only" for="note">Your note on this lesson</label>
+    <textarea id="note" rows="4" data-note="bm/innovation/forecasting-a-new-item" placeholder="What do you want to remember?"></textarea>
+    <p class="meta" data-note-status>Saved in this browser.</p>
+  </details>
+</section>
+    <section class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol><li id="src-1">Circana, <a href="https://www.circana.com/post/4-surprising-findings-from-circana-s-new-product-pacesetters" target="_blank" rel="noopener">4 surprising findings from Circana's New Product Pacesetters</a> (Jun 2026) and <a href="https://www.circana.com/post/circana-s-new-product-pacesetters-report-reveals-2023-innovation-meets-consumers-in-new-moments" target="_blank" rel="noopener">2023 New Product Pacesetters report</a> (Jun 2024)</li><li id="src-2">The Shelby Report, <a href="https://theshelbyreport.com/2026/06/24/circana-ai-social-media-reshape-discovery/" target="_blank" rel="noopener">Circana: AI, social media reshape discovery</a> (Jun 2026)</li><li id="src-3">The Grocer, <a href="https://www.thegrocer.co.uk/news/energy-drink-brand-prime-crashes-as-sales-suffer-71-collapse/706040.article" target="_blank" rel="noopener">Energy drink brand Prime crashes as sales suffer 71% collapse</a> (Jun 2025)</li><li id="src-4">Food Dive, <a href="https://www.fooddive.com/news/refresco-prime-lawsuit-drink-hydration-energy-logan-paul-KSI-sued-beverage/723284/" target="_blank" rel="noopener">Logan Paul's Prime sports drink hit with lawsuit from bottler</a> (Aug 2024)</li><li id="src-5">Fader, Hardie, Stevens and Findley, <a href="https://brucehardie.com/abstracts/abstract-introcast0703.html" target="_blank" rel="noopener">Forecasting new product sales in a controlled test market environment</a> (2003)</li><li id="src-6">NIQ, <a href="https://nielseniq.com/global/en/insights/report/2026/launch-fast-learn-faster/" target="_blank" rel="noopener">Launch fast, learn faster</a> (Apr 2026) and <a href="https://nielseniq.com/global/en/insights/analysis/2026/why-sales-forecasting-matters-more-than-ever-in-innovation-planning/" target="_blank" rel="noopener">Why sales forecasting matters more than ever in innovation planning</a> (May 2026)</li></ol></section>
+    <nav class="pager" aria-label="Next and previous"><a class="prev" href="innovation-types-and-stage-gate.html"><span class="label">Previous</span>Innovation types and stage-gate</a><a class="next" href="packaging-and-design.html"><span class="label">Next</span>Packaging and design: the brand on shelf</a></nav>
+  </div>
+  <aside class="item-side c-bm" aria-label="Innovation &amp; launch">
+    <p class="side-h"><a href="index.html">Track 6: Innovation &amp; launch</a></p>
+    <ol><li class=""><a href="innovation-types-and-stage-gate.html" data-item="bm/innovation/innovation-types-and-stage-gate"><span class="ck" aria-hidden="true"></span><span class="num">6.1</span> Innovation types and stage-gate</a></li><li class="on"><a href="forecasting-a-new-item.html" data-item="bm/innovation/forecasting-a-new-item" aria-current="page"><span class="ck" aria-hidden="true"></span><span class="num">6.2</span> Forecasting a new item: trial, repeat and cannibalization</a></li><li class=""><a href="packaging-and-design.html" data-item="bm/innovation/packaging-and-design"><span class="ck" aria-hidden="true"></span><span class="num">6.3</span> Packaging and design: the brand on shelf</a></li><li class=""><a href="reading-a-launch.html" data-item="bm/innovation/reading-a-launch"><span class="ck" aria-hidden="true"></span><span class="num">6.4</span> Getting distribution and reading a launch&#x27;s first 13 weeks</a></li><li class=""><a href="drill-pass-the-gate.html" data-item="bm/innovation/pass-the-gate"><span class="ck" aria-hidden="true"></span><span class="num">D6.1</span> Pass the gate?</a></li><li class=""><a href="drill-year-one-forecast.html" data-item="bm/innovation/year-one-forecast"><span class="ck" aria-hidden="true"></span><span class="num">D6.2</span> Year-one forecast</a></li><li class=""><a href="drill-the-week-13-readout.html" data-item="bm/innovation/the-week-13-readout"><span class="ck" aria-hidden="true"></span><span class="num">D6.3</span> The week-13 readout</a></li></ol>
+  </aside>
+</div>
+</main>
+<footer class="hub-foot">
+  <p>Built by <a href="https://vanessagershbein.com">Vanessa Gershbein</a>. Lessons are drafted with AI help and edited by her. Small numbers in the text point to the sources at the bottom of each page.</p>
+  <p>Your progress is saved in this browser only.</p>
+</footer>
+</div>
+<script src="../../assets/hub-data.js?v=1e8b9fe1"></script>
+<script src="../../assets/app.js?v=1e8b9fe1"></script>
+</body>
+</html>

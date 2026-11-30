@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price times volume · Learning Hub</title>
+<meta name="description" content="Split a sales change into price and volume, use elasticity to test a price move, and explain why 1% of price is worth more profit than 1% of volume.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css?v=1e8b9fe1">
+</head>
+<body data-root="../../" data-page="skills/business-math/price-times-volume" data-kind="lesson" data-path="skills">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="hub-head">
+  <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Learning Hub</a>
+  <nav aria-label="Learning Hub"><details class="nav-menu" data-nav-menu><summary>Paths</summary><div class="menu"><a href="../../pmm/index.html" class="c-pmm" data-nav="pmm"><span class="path-chip">PMM</span>Product Marketing</a><a href="../../bm/index.html" class="c-bm" data-nav="bm"><span class="path-chip">Brand</span>Brand Management</a><span class="soon c-pm"><span class="path-chip">PM</span>Product Management<span class="meta">Coming soon</span></span></div></details><details class="nav-menu" data-nav-menu><summary class="on">Skills</summary><div class="menu"><a href="../../skills/index.html">All skills</a><hr><a href="../../skills/business-math.html">Business math</a><a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a><a href="../../skills/research-and-insight.html">Research &amp; insight</a><a href="../../skills/positioning-and-strategy.html">Positioning &amp; strategy</a><a href="../../skills/pricing-and-promotion.html">Pricing &amp; promotion</a><a href="../../skills/writing-and-storytelling.html">Writing &amp; storytelling</a><a href="../../skills/interviews-and-career.html">Interviews &amp; career</a></div></details><a href="../../review.html" data-nav="review">Review<span class="due-count" data-due-count hidden></span></a><a href="../../notes.html" data-nav="notes">Notes</a><a href="../../glossary.html" data-nav="glossary">Glossary</a><a href="../../roadmap.html" data-nav="roadmap">What&#x27;s coming</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Learning Hub</a> <a href="../../skills/index.html">Skills</a> <a href="../../skills/business-math.html">Business math</a> <span>Lesson 6</span></nav>
+<div class="item-layout">
+  <div class="item-main">
+    <header class="item-head c-neutral">
+      <h1>Price times volume</h1>
+      <p class="item-meta"><span class="path-chip">Skill</span><span>Lesson 6</span><span>13 min</span></p>
+      <p class="goal"><strong>Goal:</strong> Split a sales change into price and volume, use elasticity to test a price move, and explain why 1% of price is worth more profit than 1% of volume.</p>
+      <p class="skill-chips"><span class="label-s">Skills:</span> <a href="../../skills/pricing-and-promotion.html">Pricing &amp; promotion</a></p>
+    </header>
+    
+<article class="lesson prose">
+  <p>In the third quarter of 2026, Chipotle's menu prices were 2.7% higher than a year earlier. Yet the <span class="term" tabindex="0" aria-describedby="term-1">average check<span class="term-tip" role="tooltip" id="term-1">What a typical order or visit spends.</span></span>, what a typical order spends, rose only 1.3%, with check mix at −1.4%. Transactions rose 0.8%, and comparable restaurant sales grew 2.1%<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>. Check mix is the part of the check that comes from what guests ordered, so they ordered fewer or cheaper items than a year before. Price, mix and volume each moved, and they don't all point the same way.</p>
+<h2>Words to know</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means</th>
+<th>A quick example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>What each unit sells for</td>
+<td>Menu price up 2.7%</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>How many units, orders or visits</td>
+<td>Transactions up 0.8%</td>
+</tr>
+<tr>
+<td>Mix</td>
+<td>Shifts toward pricier or cheaper items</td>
+<td>Guests ordering fewer or cheaper items</td>
+</tr>
+<tr>
+<td>Average check (ticket)</td>
+<td>What a typical order spends</td>
+<td>Up 1.3%</td>
+</tr>
+<tr>
+<td>Price elasticity</td>
+<td>% change in volume ÷ % change in price</td>
+<td>−1.5 means a 10% price rise cuts volume about 15%</td>
+</tr>
+<tr>
+<td>Operating leverage</td>
+<td>How much a small change in volume moves profit, because fixed costs don't grow with it</td>
+<td>1% more units, 4% more profit</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Revenue = price × volume</h2>
+<p>Every revenue change can be split into what each unit brought in and how many units sold. For small changes, the percents roughly add: Chipotle's 1.3% check and 0.8% transactions add to the 2.1% comp. For larger changes, multiply.</p>
+<p>Price itself splits into the list price and mix. Chipotle's 2.7% menu price increase and −1.4% check mix give the 1.3% check: 1.027 × 0.986 ≈ 1.013.</p>
+<h2>Why price moves profit so much</h2>
+<p>A 2003 McKinsey analysis found that for the average S&amp;P 1500 company, a 1% price rise with stable volume would raise <span class="term" tabindex="0" aria-describedby="term-2">operating profit<span class="term-tip" role="tooltip" id="term-2">Operating profit as a share of revenue: what&#x27;s left after all operating costs, before interest and taxes.</span></span> by about 8%, more than three times the effect of a 1% rise in volume<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>. A 2026 McKinsey article puts it at 8.7% for a 1% price increase, assuming no loss of volume<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup>.</p>
+<p>Here's why, with round numbers. For example, say a product sells for $100, costs $60 to make and carries $30 of <span class="term" tabindex="0" aria-describedby="term-3">fixed costs<span class="term-tip" role="tooltip" id="term-3">A cost that doesn&#x27;t change with how much you sell over a given period, such as rent, salaries or a launch campaign.</span></span> per unit at today's volume, leaving $10 of profit. Here's what each move does:</p>
+<ul>
+<li><strong>Raise price 1%:</strong> $1 more per unit, all of it profit. Profit goes from $10 to $11, up 10%.</li>
+<li><strong>Sell 1% more units:</strong> each extra unit adds only its $40 <span class="term" tabindex="0" aria-describedby="term-4">contribution<span class="term-tip" role="tooltip" id="term-4">Price minus the variable costs of one sale: what each sale adds toward fixed costs and profit.</span></span>, so 1% more volume adds $0.40 per unit sold today. Profit goes up 4%.</li>
+</ul>
+<p>Price goes straight to profit. Volume brings its costs with it.</p>
+<h2>Elasticity: will a price change pay?</h2>
+<p><span class="term" tabindex="0" aria-describedby="term-5">Elasticity<span class="term-tip" role="tooltip" id="term-5">How much the quantity sold changes when price changes. An elasticity of −1.5 means a 10% price rise cuts units about 15%.</span></span> measures how much volume moves when price moves: % change in volume ÷ % change in price. It's usually negative. With elasticity, you can test a price change before you make it:</p>
+<p><strong>New revenue ÷ old revenue ≈ (1 + price change) × (1 + price change × elasticity)</strong></p>
+<p>For example, a 10% price rise with an elasticity of −1.5 cuts volume about 15%: 1.10 × 0.85 = 0.935, so revenue falls about 6.5%. But profit can still rise if margins are thin enough. Work out contribution, not just revenue.</p>
+<p><strong>How much volume can you lose and still break even?</strong> For a price rise of p, with <span class="term" tabindex="0" aria-describedby="term-6">contribution margin<span class="term-tip" role="tooltip" id="term-6">Price minus the variable cost of one more unit: what each unit adds toward fixed costs and profit.</span></span> m (as a share of the old price): <span class="term" tabindex="0" aria-describedby="term-7">breakeven<span class="term-tip" role="tooltip" id="term-7">The volume at which total revenue equals total cost: fixed costs ÷ contribution per unit.</span></span> volume change = −p ÷ (m + p). With a 40% contribution margin, a 10% price rise breaks even if volume falls 0.10 ÷ 0.50 = 20%, and pays off if it falls less.</p>
+<h2>Common traps</h2>
+<ul>
+<li><strong>Adding big percent changes.</strong> Multiply them instead.</li>
+<li><strong>Forgetting mix.</strong> List price and average price paid can move differently.</li>
+<li><strong>Judging a price move by revenue alone.</strong> Profit is what matters, and it depends on margin.</li>
+<li><strong>Assuming elasticity is fixed.</strong> It changes with competitors, habits and how big the move is.</li>
+</ul>
+<h2>In an interview</h2>
+<p>When sales change, split the change out loud: "Is this price, volume or mix?" When asked about a price increase, give the breakeven volume loss first ("we can lose up to 20% of volume and still make the same profit") and then ask what shoppers are likely to do.</p>
+<p>Khan Academy explains price elasticity of demand from scratch.</p>
+<figure class="video" data-video="FBWJYH8DZ1g" data-start="0" data-title="Introduction to price elasticity of demand"><a class="video-link" href="https://www.youtube.com/watch?v=FBWJYH8DZ1g" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/FBWJYH8DZ1g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span><span class="sr-only">Play video: Introduction to price elasticity of demand</span></a><figcaption><span class="video-title">Introduction to price elasticity of demand</span> <span class="meta">Khan Academy, Nov 2018 · 9 min · YouTube</span></figcaption></figure>
+<details class="check">
+<summary>Self-check: Pennywhistle, the made-up brand from the drills, wants to raise its grocery price from $2.50 to $2.75 a bottle. Each bottle&#x27;s variable costs are $1.50. How much volume could Pennywhistle lose before the price rise costs it profit?</summary>
+<p>The price rises 10% ($0.25 on $2.50). Contribution margin is ($2.50 − $1.50) ÷ $2.50 = 40%. Breakeven volume change = −0.10 ÷ (0.40 + 0.10) = −20%. Check: 1,000 bottles at $1.00 contribution = $1,000; 800 bottles at $1.25 = $1,000. Pennywhistle can lose up to 20% of volume before the increase stops paying.</p>
+</details>
+</article>
+<section class="check" data-quiz="skills/business-math/price-times-volume" aria-labelledby="check-h"><h2 id="check-h">Check your understanding</h2><p class="meta" data-quiz-score>3 questions. Pick an answer to see if you're right.</p><ol class="quiz"><li class="q" data-correct="0"><fieldset><legend>A brand's average price rose 7% and units fell 3%. About how much did revenue change?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q1" value="0"><span>About +3.8%: 1.07 × 0.97 = 1.038</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q1" value="1"><span>+10%</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q1" value="2"><span>−3%</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q1" value="3"><span>+4.0% exactly</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>About +3.8%: 1.07 × 0.97 = 1.038.</strong> Revenue is price times volume, so multiply the changes: 1.07 × 0.97 ≈ 1.038.</p></details></li><li class="q" data-correct="1"><fieldset><legend>A product has a 25% contribution margin. You cut its price 5%. How much must volume grow just to keep the same profit?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q2" value="0"><span>5%</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q2" value="1"><span>25%: the margin falls to 20% of the old price, and 25 ÷ 20 = 1.25</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q2" value="2"><span>20%</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q2" value="3"><span>10%</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>25%: the margin falls to 20% of the old price, and 25 ÷ 20 = 1.25.</strong> Each unit now contributes 20 cents per old-price dollar instead of 25, so you need 25% more units to earn the same total.</p></details></li><li class="q" data-correct="1"><fieldset><legend>A manager says a 5% price increase failed because revenue only rose 2%. What do you ask first?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q3" value="0"><span>What was the elasticity last year?</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q3" value="1"><span>What happened to profit, since volume fell about 3% but each unit now earns more</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q3" value="2"><span>Why didn't revenue rise 5%?</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-price-times-volume-q3" value="3"><span>Should the price go back down?</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>What happened to profit, since volume fell about 3% but each unit now earns more.</strong> Revenue rose about 2% on about 3% less volume (1.02 ÷ 1.05 ≈ 0.97). A 5% price rise can lose at least 0.05 ÷ 1.05 ≈ 4.8% of volume before profit falls, whatever the margin, so profit almost certainly rose. Judge price moves on contribution.</p></details></li></ol></section>
+<section class="lesson-done" aria-label="Finish this lesson">
+  <button type="button" class="btn big" data-mark-done="skills/business-math/price-times-volume">Mark as read</button>
+  <details class="note-box"><summary>Add a note</summary>
+    <label class="sr-only" for="note">Your note on this lesson</label>
+    <textarea id="note" rows="4" data-note="skills/business-math/price-times-volume" placeholder="What do you want to remember?"></textarea>
+    <p class="meta" data-note-status>Saved in this browser.</p>
+  </details>
+</section>
+    <section class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol><li id="src-1">Chipotle Mexican Grill, <a href="https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm" target="_blank" rel="noopener">quarterly report on Form 10-Q, quarter ended Sep 30, 2026</a>, SEC (Oct 2026)</li><li id="src-2">Michael V. Marn, Eric V. Roegner and Craig C. Zawada, <a href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/the-power-of-pricing" target="_blank" rel="noopener">"The power of pricing"</a>, <em>McKinsey Quarterly</em> (Feb 2003)</li><li id="src-3">McKinsey &amp; Company, <a href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/b2b-pricing-navigating-the-next-phase-of-the-ai-revolution" target="_blank" rel="noopener">"B2B pricing: navigating the next phase of the AI revolution"</a> (Apr 2026)</li><li id="src-4">Khan Academy, <a href="https://www.youtube.com/watch?v=FBWJYH8DZ1g" target="_blank" rel="noopener">Introduction to price elasticity of demand</a>, YouTube (Nov 2018)</li></ol></section>
+    <nav class="pager" aria-label="Next and previous"><a class="prev" href="growth-math.html"><span class="label">Previous</span>Growth math</a><a class="next" href="read-a-p-and-l-in-five-minutes.html"><span class="label">Next</span>Read a P&amp;L in five minutes</a></nav>
+  </div>
+  <aside class="item-side c-neutral" aria-label="Business math">
+    <p class="side-h"><a href="../business-math.html">Skill module: Business math</a></p>
+    <ol><li class=""><a href="percentages-without-a-calculator.html" data-item="skills/business-math/percentages-without-a-calculator"><span class="ck" aria-hidden="true"></span><span class="num">1</span> Percentages without a calculator</a></li><li class=""><a href="margins-markups-and-the-price-chain.html" data-item="skills/business-math/margins-markups-and-the-price-chain"><span class="ck" aria-hidden="true"></span><span class="num">2</span> Margins, markups and the price chain</a></li><li class=""><a href="breakeven-and-payback.html" data-item="skills/business-math/breakeven-and-payback"><span class="ck" aria-hidden="true"></span><span class="num">3</span> Breakeven and payback</a></li><li class=""><a href="what-a-customer-is-worth.html" data-item="skills/business-math/what-a-customer-is-worth"><span class="ck" aria-hidden="true"></span><span class="num">4</span> What a customer is worth</a></li><li class=""><a href="growth-math.html" data-item="skills/business-math/growth-math"><span class="ck" aria-hidden="true"></span><span class="num">5</span> Growth math</a></li><li class="on"><a href="price-times-volume.html" data-item="skills/business-math/price-times-volume" aria-current="page"><span class="ck" aria-hidden="true"></span><span class="num">6</span> Price times volume</a></li><li class=""><a href="read-a-p-and-l-in-five-minutes.html" data-item="skills/business-math/read-a-p-and-l-in-five-minutes"><span class="ck" aria-hidden="true"></span><span class="num">7</span> Read a P&amp;L in five minutes</a></li><li class=""><a href="cheat-sheet.html" data-item="skills/business-math/cheat-sheet"><span class="ck" aria-hidden="true"></span><span class="num">8</span> Cheat sheet: the formulas on one page</a></li><li class=""><a href="drill-math-without-a-calculator.html" data-item="skills/business-math/math-without-a-calculator"><span class="ck" aria-hidden="true"></span><span class="num">D1</span> Math without a calculator</a></li><li class=""><a href="drill-will-the-launch-pay-back.html" data-item="skills/business-math/will-the-launch-pay-back"><span class="ck" aria-hidden="true"></span><span class="num">D2</span> Will the launch pay back?</a></li><li class=""><a href="drill-whats-a-subscriber-worth.html" data-item="skills/business-math/whats-a-subscriber-worth"><span class="ck" aria-hidden="true"></span><span class="num">D3</span> What&#x27;s a subscriber worth?</a></li><li class=""><a href="drill-profits-fell-find-out-why.html" data-item="skills/business-math/profits-fell-find-out-why"><span class="ck" aria-hidden="true"></span><span class="num">D4</span> Profits fell: find out why</a></li><li class=""><a href="drill-annual-plan-or-not.html" data-item="skills/business-math/annual-plan-or-not"><span class="ck" aria-hidden="true"></span><span class="num">D5</span> Annual plan or not?</a></li></ol>
+  </aside>
+</div>
+</main>
+<footer class="hub-foot">
+  <p>Built by <a href="https://vanessagershbein.com">Vanessa Gershbein</a>. Lessons are drafted with AI help and edited by her. Small numbers in the text point to the sources at the bottom of each page.</p>
+  <p>Your progress is saved in this browser only.</p>
+</footer>
+</div>
+<script src="../../assets/hub-data.js?v=1e8b9fe1"></script>
+<script src="../../assets/app.js?v=1e8b9fe1"></script>
+</body>
+</html>

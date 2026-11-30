@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth math · Learning Hub</title>
+<meta name="description" content="Compute a compound annual growth rate, spot base effects, and tell growing from gaining share.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css?v=1e8b9fe1">
+</head>
+<body data-root="../../" data-page="skills/business-math/growth-math" data-kind="lesson" data-path="skills">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="hub-head">
+  <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Learning Hub</a>
+  <nav aria-label="Learning Hub"><details class="nav-menu" data-nav-menu><summary>Paths</summary><div class="menu"><a href="../../pmm/index.html" class="c-pmm" data-nav="pmm"><span class="path-chip">PMM</span>Product Marketing</a><a href="../../bm/index.html" class="c-bm" data-nav="bm"><span class="path-chip">Brand</span>Brand Management</a><span class="soon c-pm"><span class="path-chip">PM</span>Product Management<span class="meta">Coming soon</span></span></div></details><details class="nav-menu" data-nav-menu><summary class="on">Skills</summary><div class="menu"><a href="../../skills/index.html">All skills</a><hr><a href="../../skills/business-math.html">Business math</a><a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a><a href="../../skills/research-and-insight.html">Research &amp; insight</a><a href="../../skills/positioning-and-strategy.html">Positioning &amp; strategy</a><a href="../../skills/pricing-and-promotion.html">Pricing &amp; promotion</a><a href="../../skills/writing-and-storytelling.html">Writing &amp; storytelling</a><a href="../../skills/interviews-and-career.html">Interviews &amp; career</a></div></details><a href="../../review.html" data-nav="review">Review<span class="due-count" data-due-count hidden></span></a><a href="../../notes.html" data-nav="notes">Notes</a><a href="../../glossary.html" data-nav="glossary">Glossary</a><a href="../../roadmap.html" data-nav="roadmap">What&#x27;s coming</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Learning Hub</a> <a href="../../skills/index.html">Skills</a> <a href="../../skills/business-math.html">Business math</a> <span>Lesson 5</span></nav>
+<div class="item-layout">
+  <div class="item-main">
+    <header class="item-head c-neutral">
+      <h1>Growth math</h1>
+      <p class="item-meta"><span class="path-chip">Skill</span><span>Lesson 5</span><span>12 min</span></p>
+      <p class="goal"><strong>Goal:</strong> Compute a compound annual growth rate, spot base effects, and tell growing from gaining share.</p>
+      <p class="skill-chips"><span class="label-s">Skills:</span> <a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a></p>
+    </header>
+    
+<article class="lesson prose">
+  <p>From 2021 to 2025, Duolingo's revenue grew from $250.8 million to $1,037.6 million<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup><sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>. Church &amp; Dwight's net sales grew from $5,190.1 million to $6,203.2 million<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup><sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>. <strong>Guess first:</strong> about how fast did each grow per year?</p>
+<h2>Words to know</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means</th>
+<th>A quick example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Growth rate</td>
+<td>Percent change from one period to the next</td>
+<td>+40% a year</td>
+</tr>
+<tr>
+<td>CAGR (compound annual growth rate)</td>
+<td>The steady yearly rate that would take you from the start to the end</td>
+<td>(end ÷ start)^(1 ÷ years) − 1</td>
+</tr>
+<tr>
+<td>Compounding</td>
+<td>Growth on top of growth</td>
+<td>10% then 10% is 21%</td>
+</tr>
+<tr>
+<td>Base effect</td>
+<td>The same dollar gain is a bigger percent on a small base</td>
+<td>+$100M is +40% on $250M, +10% on $1B</td>
+</tr>
+<tr>
+<td>Category growth</td>
+<td>How fast the whole market grows</td>
+<td>Beer sales down 4%</td>
+</tr>
+<tr>
+<td>Share</td>
+<td>Your sales as a share of the category's</td>
+<td>Gaining share in a shrinking category</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Compound annual growth rate</h2>
+<p>Eurostat, the European Union's statistics office, describes the <span class="term" tabindex="0" aria-describedby="term-1">compound annual growth rate<span class="term-tip" role="tooltip" id="term-1">Compound annual growth rate: the steady yearly growth rate that gets you from a starting value to an ending one.</span></span> as an average yearly rate of change over several years that allows for the compound effect of growth<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup>. The formula:</p>
+<p><strong>CAGR = (end ÷ start)^(1 ÷ number of years) − 1</strong></p>
+<p>Duolingo: ($1,037.6 ÷ $250.8)^(1 ÷ 4) − 1 = 4.14^0.25 − 1 ≈ 42.6% a year. Church &amp; Dwight: ($6,203.2 ÷ $5,190.1)^(1 ÷ 4) − 1 ≈ 4.6% a year. Count the years as gaps, not <span class="term" tabindex="0" aria-describedby="term-2">data points<span class="term-tip" role="tooltip" id="term-2">One value shown on a chart, such as one month&#x27;s price.</span></span>: 2021 to 2025 is four years of growth.</p>
+<figure class="chart chart-line" id="chart-5"><figcaption><span class="chart-title">Duolingo quadrupled while Church &amp; Dwight grew a fifth</span><span class="chart-sub">Revenue (net sales), indexed so 2021 = 100</span></figcaption><ul class="chart-legend"><li><span class="key key-line s1" aria-hidden="true"></span>Duolingo</li><li><span class="key key-line s2" aria-hidden="true"></span>Church &amp; Dwight</li></ul><div class="chart-plot"><svg viewBox="0 0 600 304" role="img" aria-labelledby="chart-5-t chart-5-d" style="--w:600"><title id="chart-5-t">Duolingo quadrupled while Church &amp; Dwight grew a fifth</title><desc id="chart-5-d">Line chart from 2021 to 2025. Duolingo goes from 100 in 2021 to 414 in 2025, peaking at 414 in 2025 and lowest at 100 in 2021. Church &amp; Dwight goes from 100 in 2021 to 120 in 2025, peaking at 120 in 2025 and lowest at 100 in 2021.</desc><g class="grid"><line x1="35.84" x2="443.0" y1="270.0" y2="270.0"/><line x1="35.84" x2="443.0" y1="222.0" y2="222.0"/><line x1="35.84" x2="443.0" y1="174.0" y2="174.0"/><line x1="35.84" x2="443.0" y1="126.0" y2="126.0"/><line x1="35.84" x2="443.0" y1="78.0" y2="78.0"/><line x1="35.84" x2="443.0" y1="30.0" y2="30.0"/></g><text class="tk" x="27.8" y="274.5" text-anchor="end">0</text><text class="tk" x="27.8" y="226.5" text-anchor="end">100</text><text class="tk" x="27.8" y="178.5" text-anchor="end">200</text><text class="tk" x="27.8" y="130.5" text-anchor="end">300</text><text class="tk" x="27.8" y="82.5" text-anchor="end">400</text><text class="tk" x="27.8" y="34.5" text-anchor="end">500</text><text class="tk" x="35.8" y="294.0" text-anchor="middle">2021</text><text class="tk" x="137.6" y="294.0" text-anchor="middle">2022</text><text class="tk" x="239.4" y="294.0" text-anchor="middle">2023</text><text class="tk" x="341.2" y="294.0" text-anchor="middle">2024</text><text class="tk" x="443.0" y="294.0" text-anchor="middle">2025</text><line class="base" x1="35.84" x2="443.0" y1="270.0" y2="270.0"/><path class="ln s2" d="M35.8,222.0L137.6,220.3L239.4,215.7L341.2,213.5L443.0,212.6"/><circle class="dot s2" cx="443.0" cy="212.6" r="4"/><circle class="hit" cx="35.8" cy="222.0" r="9"><title>2021, Church &amp; Dwight: 100</title></circle><circle class="hit" cx="137.6" cy="220.3" r="9"><title>2022, Church &amp; Dwight: 104</title></circle><circle class="hit" cx="239.4" cy="215.7" r="9"><title>2023, Church &amp; Dwight: 113</title></circle><circle class="hit" cx="341.2" cy="213.5" r="9"><title>2024, Church &amp; Dwight: 118</title></circle><circle class="hit" cx="443.0" cy="212.6" r="9"><title>2025, Church &amp; Dwight: 120</title></circle><path class="ln s1" d="M35.8,222.0L137.6,199.3L239.4,168.3L341.2,126.8L443.0,71.4"/><circle class="dot s1" cx="443.0" cy="71.4" r="4"/><circle class="hit" cx="35.8" cy="222.0" r="9"><title>2021, Duolingo: 100</title></circle><circle class="hit" cx="137.6" cy="199.3" r="9"><title>2022, Duolingo: 147</title></circle><circle class="hit" cx="239.4" cy="168.3" r="9"><title>2023, Duolingo: 212</title></circle><circle class="hit" cx="341.2" cy="126.8" r="9"><title>2024, Duolingo: 298</title></circle><circle class="hit" cx="443.0" cy="71.4" r="9"><title>2025, Duolingo: 414</title></circle><text class="end" x="453.0" y="75.9" text-anchor="start">Duolingo 414</text><text class="end" x="453.0" y="217.1" text-anchor="start">Church &amp; Dwight 120</text></svg></div><p class="chart-src">Company 10-Ks: Duolingo <a href="https://www.sec.gov/Archives/edgar/data/1562088/000156208824000050/duol-20231231.htm" target="_blank" rel="noopener">2023</a> and <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm" target="_blank" rel="noopener">2025</a>; Church &amp; Dwight <a href="https://www.sec.gov/Archives/edgar/data/313927/000095017024015810/chd-20231231.htm" target="_blank" rel="noopener">2023</a> and <a href="https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm" target="_blank" rel="noopener">2025</a>. Indexing calculated from reported revenue</p><details class="chart-data"><summary>Show the data</summary><div class="table-wrap"><table><caption class="sr-only">Duolingo quadrupled while Church &amp; Dwight grew a fifth</caption><thead><tr><th scope="col">Year</th><th scope="col">Duolingo</th><th scope="col">Church &amp; Dwight</th></tr></thead><tbody><tr><th scope="row">2021</th><td>100</td><td>100</td></tr><tr><th scope="row">2022</th><td>147</td><td>104</td></tr><tr><th scope="row">2023</th><td>212</td><td>113</td></tr><tr><th scope="row">2024</th><td>298</td><td>118</td></tr><tr><th scope="row">2025</th><td>414</td><td>120</td></tr></tbody></table></div></details></figure>
+<p>A shortcut for checking a CAGR in your head: doubling at about 18% a year takes about 4 years, by the <span class="term" tabindex="0" aria-describedby="term-3">rule of 72<span class="term-tip" role="tooltip" id="term-3">A shortcut for doubling time: 72 ÷ the yearly growth rate in percent gives the years to double.</span></span>. Duolingo more than quadrupled in four years: two doublings, one every two years. The rule of 72 says that takes about 36% a year (72 ÷ 2), so 42.6% passes the sniff test.</p>
+<h2>Base effects: why fast growth slows</h2>
+<p>Duolingo's yearly growth went from about 47% in 2022 to about 39% in 2025, while the dollars it added each year rose from $119 million to $290 million. The same dollar gain is a smaller percent of a bigger base. When a fast grower "slows," check the dollars before you call it a problem.</p>
+<p>The trap also runs the other way: a small product growing 200% may add fewer dollars than a big one growing 3%.</p>
+<h2>Growing vs. gaining share</h2>
+<p>Your growth only means something next to the category's. In its quarter that ended August 2026, Constellation Brands said its beer business outperformed the total beer category by 4 <span class="term" tabindex="0" aria-describedby="term-4">percentage points<span class="term-tip" role="tooltip" id="term-4">The plain difference between two percentages. Going from 17.3% to 17.7% is a rise of 0.4 points.</span></span> in dollar and volume sales in Circana-tracked US channels, while leading the category in share gains. In the same quarter, its beer <span class="term" tabindex="0" aria-describedby="term-5">depletions<span class="term-tip" role="tooltip" id="term-5">What distributors ship on to retailers. Beverage makers report it next to their own shipments to distributors, so you can see whether stock is piling up.</span></span>, what distributors shipped to retailers, fell 0.6%<sup class="fn"><a href="#src-4" aria-label="Source 4">4</a></sup>. Shrinking volume and rising share can both be true when the whole category shrinks faster than you do.</p>
+<p><strong>Change in your share, as a percent ≈ your growth − the category's growth</strong>, for small changes. Growing 3% in a category growing 8% shrinks your share by about 5%: a 10% share becomes about 9.5%.</p>
+<h2>Common traps</h2>
+<ul>
+<li><strong>Dividing total growth by the number of years.</strong> Duolingo grew 314% over four years; that's 42.6% a year compounded, not 78.5% a year.</li>
+<li><strong>Counting data points instead of gaps.</strong> Five years of data is four years of growth.</li>
+<li><strong>Judging percents without dollars.</strong> Small bases make big percents.</li>
+<li><strong>Celebrating growth without the category.</strong> Ask what the market did.</li>
+</ul>
+<h2>In an interview</h2>
+<p>When you're given two years of numbers, say the total change, the yearly rate and the category's rate, in that order. If you can't do the root in your head, bracket it: "it doubled in four years, so roughly 18% a year".</p>
+<details class="check">
+<summary>Self-check: Pennywhistle, the made-up brand from the drills, grew grocery sales from $30 million to $40 million over three years. The cold-brew category grew from $1.0 billion to $1.5 billion over the same three years. Did Pennywhistle gain or lose share, and about how fast did each grow per year?</summary>
+<p>Pennywhistle grew 33% in total, about 10% a year: 1.10³ ≈ 1.33. The category grew 50%, about 14.5% a year: 1.145³ ≈ 1.50. Pennywhistle's share fell from 3.0% to 2.7%, so it grew but lost ground to the category.</p>
+</details>
+</article>
+<section class="check" data-quiz="skills/business-math/growth-math" aria-labelledby="check-h"><h2 id="check-h">Check your understanding</h2><p class="meta" data-quiz-score>3 questions. Pick an answer to see if you're right.</p><ol class="quiz"><li class="q" data-correct="1"><fieldset><legend>A brand's sales went from $80 million to $128 million over five years. A colleague says that's 12% a year. What's the right CAGR?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q1" value="0"><span>12%</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q1" value="1"><span>About 10%: 1.6^(1 ÷ 5) − 1</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q1" value="2"><span>About 16%</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q1" value="3"><span>About 60%</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>About 10%: 1.6^(1 ÷ 5) − 1.</strong> $128 million is 1.6 times $80 million. Dividing the 60% gain by five ignores compounding; the fifth root of 1.6 is about 1.099, so about 10% a year.</p></details></li><li class="q" data-correct="1"><fieldset><legend>A new product grew 150% last year to $5 million. An established product grew 3% to $200 million. Which added more sales dollars?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q2" value="0"><span>The new product, because 150% beats 3%</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q2" value="1"><span>The established product: about $5.8 million vs. $3 million</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q2" value="2"><span>They added about the same</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q2" value="3"><span>You can't tell without margins</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>The established product: about $5.8 million vs. $3 million.</strong> The new product went from $2 million to $5 million (+$3 million). The established one went from about $194.2 million to $200 million (+$5.8 million).</p></details></li><li class="q" data-correct="1"><fieldset><legend>Your brand grew 5% while the category grew 9%. Your manager calls it a strong year. What's the fairest response?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q3" value="0"><span>It was strong: 5% growth is healthy</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q3" value="1"><span>Sales grew, but the brand lost share, because the category grew faster</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q3" value="2"><span>The brand gained share because it grew</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-business-math-growth-math-q3" value="3"><span>Growth and share are unrelated</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Sales grew, but the brand lost share, because the category grew faster.</strong> Share is your sales divided by the category's. Growing slower than the category shrinks your share.</p></details></li></ol></section>
+<section class="lesson-done" aria-label="Finish this lesson">
+  <button type="button" class="btn big" data-mark-done="skills/business-math/growth-math">Mark as read</button>
+  <details class="note-box"><summary>Add a note</summary>
+    <label class="sr-only" for="note">Your note on this lesson</label>
+    <textarea id="note" rows="4" data-note="skills/business-math/growth-math" placeholder="What do you want to remember?"></textarea>
+    <p class="meta" data-note-status>Saved in this browser.</p>
+  </details>
+</section>
+    <section class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol><li id="src-1">Duolingo, annual reports on Form 10-K for <a href="https://www.sec.gov/Archives/edgar/data/1562088/000156208824000050/duol-20231231.htm" target="_blank" rel="noopener">fiscal 2023</a> and <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm" target="_blank" rel="noopener">fiscal 2025</a>, SEC</li><li id="src-2">Church &amp; Dwight, annual reports on Form 10-K for <a href="https://www.sec.gov/Archives/edgar/data/313927/000095017024015810/chd-20231231.htm" target="_blank" rel="noopener">fiscal 2023</a> and <a href="https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm" target="_blank" rel="noopener">fiscal 2025</a>, SEC</li><li id="src-3">Eurostat, <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Annual_average_growth_rate_%28AAGR%29" target="_blank" rel="noopener">Glossary: annual average growth rate</a></li><li id="src-4">Constellation Brands, <a href="https://www.sec.gov/Archives/edgar/data/16918/000001691826000039/stzex991_83120268kearnings.htm" target="_blank" rel="noopener">second-quarter fiscal 2027 results</a>, SEC (Oct 2026)</li></ol></section>
+    <nav class="pager" aria-label="Next and previous"><a class="prev" href="what-a-customer-is-worth.html"><span class="label">Previous</span>What a customer is worth</a><a class="next" href="price-times-volume.html"><span class="label">Next</span>Price times volume</a></nav>
+  </div>
+  <aside class="item-side c-neutral" aria-label="Business math">
+    <p class="side-h"><a href="../business-math.html">Skill module: Business math</a></p>
+    <ol><li class=""><a href="percentages-without-a-calculator.html" data-item="skills/business-math/percentages-without-a-calculator"><span class="ck" aria-hidden="true"></span><span class="num">1</span> Percentages without a calculator</a></li><li class=""><a href="margins-markups-and-the-price-chain.html" data-item="skills/business-math/margins-markups-and-the-price-chain"><span class="ck" aria-hidden="true"></span><span class="num">2</span> Margins, markups and the price chain</a></li><li class=""><a href="breakeven-and-payback.html" data-item="skills/business-math/breakeven-and-payback"><span class="ck" aria-hidden="true"></span><span class="num">3</span> Breakeven and payback</a></li><li class=""><a href="what-a-customer-is-worth.html" data-item="skills/business-math/what-a-customer-is-worth"><span class="ck" aria-hidden="true"></span><span class="num">4</span> What a customer is worth</a></li><li class="on"><a href="growth-math.html" data-item="skills/business-math/growth-math" aria-current="page"><span class="ck" aria-hidden="true"></span><span class="num">5</span> Growth math</a></li><li class=""><a href="price-times-volume.html" data-item="skills/business-math/price-times-volume"><span class="ck" aria-hidden="true"></span><span class="num">6</span> Price times volume</a></li><li class=""><a href="read-a-p-and-l-in-five-minutes.html" data-item="skills/business-math/read-a-p-and-l-in-five-minutes"><span class="ck" aria-hidden="true"></span><span class="num">7</span> Read a P&amp;L in five minutes</a></li><li class=""><a href="cheat-sheet.html" data-item="skills/business-math/cheat-sheet"><span class="ck" aria-hidden="true"></span><span class="num">8</span> Cheat sheet: the formulas on one page</a></li><li class=""><a href="drill-math-without-a-calculator.html" data-item="skills/business-math/math-without-a-calculator"><span class="ck" aria-hidden="true"></span><span class="num">D1</span> Math without a calculator</a></li><li class=""><a href="drill-will-the-launch-pay-back.html" data-item="skills/business-math/will-the-launch-pay-back"><span class="ck" aria-hidden="true"></span><span class="num">D2</span> Will the launch pay back?</a></li><li class=""><a href="drill-whats-a-subscriber-worth.html" data-item="skills/business-math/whats-a-subscriber-worth"><span class="ck" aria-hidden="true"></span><span class="num">D3</span> What&#x27;s a subscriber worth?</a></li><li class=""><a href="drill-profits-fell-find-out-why.html" data-item="skills/business-math/profits-fell-find-out-why"><span class="ck" aria-hidden="true"></span><span class="num">D4</span> Profits fell: find out why</a></li><li class=""><a href="drill-annual-plan-or-not.html" data-item="skills/business-math/annual-plan-or-not"><span class="ck" aria-hidden="true"></span><span class="num">D5</span> Annual plan or not?</a></li></ol>
+  </aside>
+</div>
+</main>
+<footer class="hub-foot">
+  <p>Built by <a href="https://vanessagershbein.com">Vanessa Gershbein</a>. Lessons are drafted with AI help and edited by her. Small numbers in the text point to the sources at the bottom of each page.</p>
+  <p>Your progress is saved in this browser only.</p>
+</footer>
+</div>
+<script src="../../assets/hub-data.js?v=1e8b9fe1"></script>
+<script src="../../assets/app.js?v=1e8b9fe1"></script>
+</body>
+</html>
