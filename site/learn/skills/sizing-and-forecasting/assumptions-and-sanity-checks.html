@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assumptions, rounding and sanity checks · Learning Hub</title>
+<meta name="description" content="State assumptions you can defend, round without losing the answer, and check an estimate against known numbers and the outside view.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css?v=2e8eb243">
+</head>
+<body data-root="../../" data-page="skills/sizing-and-forecasting/assumptions-and-sanity-checks" data-kind="lesson" data-path="skills">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="hub-head">
+  <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Learning Hub</a>
+  <nav aria-label="Learning Hub"><details class="nav-menu" data-nav-menu><summary>Paths</summary><div class="menu"><a href="../../pmm/index.html" class="c-pmm" data-nav="pmm"><span class="path-chip">PMM</span>Product Marketing</a><a href="../../bm/index.html" class="c-bm" data-nav="bm"><span class="path-chip">Brand</span>Brand Management</a><span class="soon c-pm"><span class="path-chip">PM</span>Product Management<span class="meta">Coming soon</span></span></div></details><details class="nav-menu" data-nav-menu><summary class="on">Skills</summary><div class="menu"><a href="../../skills/index.html">All skills</a><hr><a href="../../skills/business-math.html">Business math</a><a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/structuring-a-case.html">Structuring a case</a><a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a><a href="../../skills/research-and-insight.html">Research &amp; insight</a><a href="../../skills/positioning-and-strategy.html">Positioning &amp; strategy</a><a href="../../skills/pricing-and-promotion.html">Pricing &amp; promotion</a><a href="../../skills/writing-and-storytelling.html">Writing &amp; storytelling</a><a href="../../skills/interviews-and-career.html">Interviews &amp; career</a></div></details><a href="../../review.html" data-nav="review">Review<span class="due-count" data-due-count hidden></span></a><a href="../../notes.html" data-nav="notes">Notes</a><a href="../../glossary.html" data-nav="glossary">Glossary</a><a href="../../roadmap.html" data-nav="roadmap">What&#x27;s coming</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Learning Hub</a> <a href="../../skills/index.html">Skills</a> <a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a> <span>Lesson 4</span></nav>
+<div class="item-layout">
+  <div class="item-main">
+    <header class="item-head c-neutral">
+      <h1>Assumptions, rounding and sanity checks</h1>
+      <p class="item-meta"><span class="path-chip">Skill</span><span>Lesson 4</span><span>12 min</span></p>
+      <p class="goal"><strong>Goal:</strong> State assumptions you can defend, round without losing the answer, and check an estimate against known numbers and the outside view.</p>
+      <p class="skill-chips"><span class="label-s">Skills:</span> <a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/business-math.html">Business math</a></p>
+    </header>
+    
+<article class="lesson prose">
+  <p>Planet Fitness checked its own number. At its 2015 IPO it saw room for 4,000 gyms in the US. In 2023 it engaged two third-party firms to revisit that estimate, and based on the results it raised it to 5,000<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
+<p>The check matters because forecasts tend to run high. Dan Lovallo and Daniel Kahneman wrote in HBR that most major business initiatives, from acquisitions to market entries, fail to pay off. Their explanation: cognitive biases such as anchoring and competitor neglect, plus organizational pressure, lead managers to make overly optimistic forecasts<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>.</p>
+<p>Planet Fitness's estimate went up. A second opinion like that is useful, but it isn't the <span class="term" tabindex="0" aria-describedby="term-1">outside view<span class="term-tip" role="tooltip" id="term-1">Forecasting from how similar projects actually turned out, rather than from the details of your own plan.</span></span>, which compares you with how similar projects actually turned out.</p>
+<h2>Words to know</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means</th>
+<th>A quick example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Benchmark</td>
+<td>A known number you check against</td>
+<td>About 135 million US households</td>
+</tr>
+<tr>
+<td>Sanity check</td>
+<td>A quick test of whether an answer is plausible</td>
+<td>Is the market bigger than all retail?</td>
+</tr>
+<tr>
+<td>Inside view</td>
+<td>Building a forecast from your own plan's details</td>
+<td>"Our launch plan says 40% trial"</td>
+</tr>
+<tr>
+<td>Outside view</td>
+<td>Looking at how similar projects turned out</td>
+<td>"Similar launches got 10 to 15% trial"</td>
+</tr>
+<tr>
+<td>Planning fallacy</td>
+<td>Expecting your own plan to go better than similar plans did</td>
+<td>"Ours will be on time"</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Numbers worth knowing</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Latest</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US population</td>
+<td>341.8 million in mid-2025<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup></td>
+<td>Anything sized per person</td>
+</tr>
+<tr>
+<td>US households</td>
+<td>Census counted 40.5 million one-person households in 2026, 30% of all households<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup>, which puts the total at about 135 million</td>
+<td>Anything bought for the home</td>
+</tr>
+<tr>
+<td>People per household</td>
+<td>About 2.5 (341.8 ÷ 135), close to Census's own figure</td>
+<td>Turning people into households</td>
+</tr>
+<tr>
+<td>US births</td>
+<td>About 3.6 million in 2025<sup class="fn"><a href="#src-4" aria-label="Source 4">4</a></sup></td>
+<td>Baby products, by age group</td>
+</tr>
+<tr>
+<td>Adults with a smartphone</td>
+<td>91% in 2026<sup class="fn"><a href="#src-5" aria-label="Source 5">5</a></sup></td>
+<td>App and mobile reach</td>
+</tr>
+</tbody>
+</table></div>
+<p>Round these for interviews: 340 million people, 135 million households, 2.5 per household, 3.6 million births a year.</p>
+<h2>Round, then check</h2>
+<p>Four habits keep an estimate honest:</p>
+<ul>
+<li><strong>Round to numbers you can multiply in your head,</strong> and say you're rounding.</li>
+<li><strong>Compare with a known total.</strong> A market can't be bigger than all spending on its category, or all retail.</li>
+<li><strong>Compare per person.</strong> $6 billion of frozen pizza is about $18 per American a year. Plausible?</li>
+<li><strong>Compare with a peer.</strong> How big is the category leader?</li>
+</ul>
+<h2>Take the outside view</h2>
+<p>Lovallo and Kahneman's fix is the outside view, also called reference-class forecasting: ignore the details of your project, look at a class of similar projects, lay out the rough spread of their outcomes and place yours in it<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>. In an interview, that sounds like: "Most new drinks I know of got 5 to 15% trial in their first year, so I'll use 10%, not the 30% the plan assumes".</p>
+<h2>Common traps</h2>
+<ul>
+<li><strong>Anchoring on the first number you hear.</strong> Build your own before you compare.</li>
+<li><strong>Rounding every number the same way.</strong> Rounding all up, or all down, compounds the error.</li>
+<li><strong>Skipping the check because the math is right.</strong> Right math on wrong assumptions is still wrong.</li>
+</ul>
+<h2>In an interview</h2>
+<p>After your estimate, run two checks out loud: one against a known total and one per person or per household. If either looks off, say which assumption you'd revisit.</p>
+<p>Bent Flyvbjerg explains reference-class forecasting in 90 seconds.</p>
+<figure class="video" data-video="H99qfCDzsHI" data-start="0" data-title="Reference class forecasting in 90 seconds"><a class="video-link" href="https://www.youtube.com/watch?v=H99qfCDzsHI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/H99qfCDzsHI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span><span class="sr-only">Play video: Reference class forecasting in 90 seconds</span></a><figcaption><span class="video-title">Reference class forecasting in 90 seconds</span> <span class="meta">Major Projects Association, Feb 2021 · 2 min · YouTube</span></figcaption></figure>
+<details class="check">
+<summary>Self-check: A colleague estimates that Americans spend $90 billion a year on sunscreen. Run two sanity checks.</summary>
+<p>Per person: $90 billion ÷ 340 million ≈ $265 per person a year, which is far more than a few bottles at $10 to $15. Per household: about $670 per household. Both say the estimate is too high by something like ten times or more, so I'd look for a unit slip, such as using monthly spending as yearly, or counting every person as a buyer.</p>
+</details>
+</article>
+<section class="check" data-quiz="skills/sizing-and-forecasting/assumptions-and-sanity-checks" aria-labelledby="check-h"><h2 id="check-h">Check your understanding</h2><p class="meta" data-quiz-score>3 questions. Pick an answer to see if you're right.</p><ol class="quiz"><li class="q" data-correct="1"><fieldset><legend>Your estimate of the US market for pet insurance is $60 billion a year. What's the fastest sanity check?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q1" value="0"><span>Ask the interviewer if it's right</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q1" value="1"><span>Divide by the number of US households, and ask whether that much per household is plausible</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q1" value="2"><span>Redo the math more slowly</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q1" value="3"><span>Round it to $50 billion</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Divide by the number of US households, and ask whether that much per household is plausible.</strong> $60 billion is about $440 per household a year, far more than a typical pet insurance premium, before you even count the households with no pet. A per-household check catches it in seconds.</p></details></li><li class="q" data-correct="1"><fieldset><legend>Your launch plan assumes 35% of target households try the product in year one. Similar launches you can find got 8 to 12%. What do you do?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q2" value="0"><span>Keep 35%, because your plan is better</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q2" value="1"><span>Start from the 8 to 12% range, and move up only for reasons you can name</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q2" value="2"><span>Average them to 25%</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q2" value="3"><span>Drop the trial assumption</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Start from the 8 to 12% range, and move up only for reasons you can name.</strong> The outside view starts from what similar projects achieved, then adjusts. Without a named reason, your plan isn't special.</p></details></li><li class="q" data-correct="1"><fieldset><legend>You've rounded 341.8 million people to 340 million and 2.5 people per household to 3. What's the risk?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q3" value="0"><span>None; rounding is fine</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q3" value="1"><span>Rounding household size to 3 cuts the household count by about a sixth, enough to skew the answer</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q3" value="2"><span>340 million is too low</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-sizing-and-forecasting-assumptions-and-sanity-checks-q3" value="3"><span>You should never round</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Rounding household size to 3 cuts the household count by about a sixth, enough to skew the answer.</strong> Round to make the math easy, but not so far that a key driver changes. 2.5 is easy enough to use.</p></details></li></ol></section>
+<section class="lesson-done" aria-label="Finish this lesson">
+  <button type="button" class="btn big" data-mark-done="skills/sizing-and-forecasting/assumptions-and-sanity-checks">Mark as read</button>
+  <details class="note-box"><summary>Add a note</summary>
+    <label class="sr-only" for="note">Your note on this lesson</label>
+    <textarea id="note" rows="4" data-note="skills/sizing-and-forecasting/assumptions-and-sanity-checks" placeholder="What do you want to remember?"></textarea>
+    <p class="meta" data-note-status>Saved in this browser.</p>
+  </details>
+</section>
+    <section class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol><li id="src-1">Planet Fitness, <a href="https://www.sec.gov/Archives/edgar/data/1637207/000163720724000032/arspf_2023arxproofxrev1x.htm" target="_blank" rel="noopener">2023 annual report</a>, SEC (2024)</li><li id="src-2">Dan Lovallo and Daniel Kahneman, <a href="https://store.hbr.org/product/delusions-of-success-how-optimism-undermines-executives-decisions/R0307D" target="_blank" rel="noopener">"Delusions of Success: How Optimism Undermines Executives' Decisions"</a>, <em>Harvard Business Review</em> (Jul 2003)</li><li id="src-3">US Census Bureau, <a href="https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html" target="_blank" rel="noopener">"U.S. population growth slows"</a> (2026) and <a href="https://www.census.gov/newsroom/press-releases/2026/new-estimates-on-families-and-living-arrangements.html" target="_blank" rel="noopener">"New estimates on America's families and living arrangements"</a> (Nov 2026)</li><li id="src-4">CDC National Center for Health Statistics, <a href="https://cdc.gov/nchs/pressroom/releases/20260409.html" target="_blank" rel="noopener">"U.S. births down 1% in 2025"</a> (Apr 2026)</li><li id="src-5">Pew Research Center, <a href="https://www.pewresearch.org/internet/fact-sheet/mobile/" target="_blank" rel="noopener">"Americans' use of mobile devices in 2026"</a> (Oct 2026)</li><li id="src-6">Major Projects Association, <a href="https://www.youtube.com/watch?v=H99qfCDzsHI" target="_blank" rel="noopener">Reference class forecasting in 90 seconds</a>, YouTube (Feb 2021)</li></ol></section>
+    <nav class="pager" aria-label="Next and previous"><a class="prev" href="pick-the-drivers.html"><span class="label">Previous</span>Pick the drivers</a><a class="next" href="how-big-is-the-prize.html"><span class="label">Next</span>Brand sizing: how big is the prize?</a></nav>
+  </div>
+  <aside class="item-side c-neutral" aria-label="Sizing &amp; forecasting">
+    <p class="side-h"><a href="../sizing-and-forecasting.html">Skill module: Sizing &amp; forecasting</a></p>
+    <ol><li class=""><a href="three-kinds-of-sizing-question.html" data-item="skills/sizing-and-forecasting/three-kinds-of-sizing-question"><span class="ck" aria-hidden="true"></span><span class="num">1</span> Three kinds of sizing question</a></li><li class=""><a href="top-down-and-bottom-up.html" data-item="skills/sizing-and-forecasting/top-down-and-bottom-up"><span class="ck" aria-hidden="true"></span><span class="num">2</span> Top-down and bottom-up</a></li><li class=""><a href="pick-the-drivers.html" data-item="skills/sizing-and-forecasting/pick-the-drivers"><span class="ck" aria-hidden="true"></span><span class="num">3</span> Pick the drivers</a></li><li class="on"><a href="assumptions-and-sanity-checks.html" data-item="skills/sizing-and-forecasting/assumptions-and-sanity-checks" aria-current="page"><span class="ck" aria-hidden="true"></span><span class="num">4</span> Assumptions, rounding and sanity checks</a></li><li class=""><a href="how-big-is-the-prize.html" data-item="skills/sizing-and-forecasting/how-big-is-the-prize"><span class="ck" aria-hidden="true"></span><span class="num">5</span> Brand sizing: how big is the prize?</a></li><li class=""><a href="sizing-a-tech-product.html" data-item="skills/sizing-and-forecasting/sizing-a-tech-product"><span class="ck" aria-hidden="true"></span><span class="num">6</span> Tech sizing: users, targets and retention</a></li><li class=""><a href="forecasts-and-goals.html" data-item="skills/sizing-and-forecasting/forecasts-and-goals"><span class="ck" aria-hidden="true"></span><span class="num">7</span> Forecasts, ranges and goals</a></li><li class=""><a href="cheat-sheet.html" data-item="skills/sizing-and-forecasting/cheat-sheet"><span class="ck" aria-hidden="true"></span><span class="num">8</span> Cheat sheet: sizing and forecasting on one page</a></li><li class=""><a href="drill-cold-brew-both-ways.html" data-item="skills/sizing-and-forecasting/cold-brew-both-ways"><span class="ck" aria-hidden="true"></span><span class="num">D1</span> Cold brew, both ways</a></li><li class=""><a href="drill-double-it.html" data-item="skills/sizing-and-forecasting/double-it"><span class="ck" aria-hidden="true"></span><span class="num">D2</span> Double it?</a></li><li class=""><a href="drill-who-would-use-it.html" data-item="skills/sizing-and-forecasting/who-would-use-it"><span class="ck" aria-hidden="true"></span><span class="num">D3</span> Who would use it?</a></li><li class=""><a href="drill-check-the-slide.html" data-item="skills/sizing-and-forecasting/check-the-slide"><span class="ck" aria-hidden="true"></span><span class="num">D4</span> Check the slide</a></li><li class=""><a href="drill-build-next-year.html" data-item="skills/sizing-and-forecasting/build-next-year"><span class="ck" aria-hidden="true"></span><span class="num">D5</span> Build next year&#x27;s number</a></li></ol>
+  </aside>
+</div>
+</main>
+<footer class="hub-foot">
+  <p>Built by <a href="https://vanessagershbein.com">Vanessa Gershbein</a>. Lessons are drafted with AI help and edited by her. Small numbers in the text point to the sources at the bottom of each page.</p>
+  <p>Your progress is saved in this browser only.</p>
+</footer>
+</div>
+<script src="../../assets/hub-data.js?v=2e8eb243"></script>
+<script src="../../assets/app.js?v=2e8eb243"></script>
+</body>
+</html>
