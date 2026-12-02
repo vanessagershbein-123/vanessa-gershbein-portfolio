@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running an A/B test · Learning Hub</title>
+<meta name="description" content="Design an A/B test that can answer its question, with a hypothesis, one primary metric chosen in advance, guardrails, a sample size and a run time.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css?v=cb8a8fde">
+</head>
+<body data-root="../../" data-page="skills/metrics-and-experiments/running-an-ab-test" data-kind="lesson" data-path="skills">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="hub-head">
+  <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Learning Hub</a>
+  <nav aria-label="Learning Hub"><details class="nav-menu" data-nav-menu><summary>Paths</summary><div class="menu"><a href="../../pmm/index.html" class="c-pmm" data-nav="pmm"><span class="path-chip">PMM</span>Product Marketing</a><a href="../../bm/index.html" class="c-bm" data-nav="bm"><span class="path-chip">Brand</span>Brand Management</a><span class="soon c-pm"><span class="path-chip">PM</span>Product Management<span class="meta">Coming soon</span></span></div></details><details class="nav-menu" data-nav-menu><summary class="on">Skills</summary><div class="menu"><a href="../../skills/index.html">All skills</a><hr><a href="../../skills/business-math.html">Business math</a><a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/structuring-a-case.html">Structuring a case</a><a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a><a href="../../skills/metrics-and-experiments.html">Metrics &amp; experiments</a><a href="../../skills/interviews-and-career.html">Interviews &amp; career</a></div></details><a href="../../review.html" data-nav="review">Review<span class="due-count" data-due-count hidden></span></a><a href="../../notes.html" data-nav="notes">Notes</a><a href="../../glossary.html" data-nav="glossary">Glossary</a><a href="../../roadmap.html" data-nav="roadmap">What&#x27;s coming</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Learning Hub</a> <a href="../../skills/index.html">Skills</a> <a href="../../skills/metrics-and-experiments.html">Metrics &amp; experiments</a> <span>Lesson 5</span></nav>
+<div class="item-layout">
+  <div class="item-main">
+    <header class="item-head c-neutral">
+      <h1>Running an A/B test</h1>
+      <p class="item-meta"><span class="path-chip">Skill</span><span>Lesson 5</span><span>14 min</span></p>
+      <p class="goal"><strong>Goal:</strong> Design an A/B test that can answer its question, with a hypothesis, one primary metric chosen in advance, guardrails, a sample size and a run time.</p>
+      <p class="skill-chips"><span class="label-s">Skills:</span> <a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/structuring-a-case.html">Structuring a case</a></p>
+    </header>
+    
+<article class="lesson prose">
+  <p>Wayfair, the online furniture retailer, tested AI-written summaries of customer reviews on its product pages. Across approximately 4.2 million customers per group, the add-to-cart rate moved by −0.01%, which looks like no effect at all<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
+<p>The summaries weren't the problem. Only about 34% of customers in the test scrolled far enough to see a summary, and among those who did, Wayfair measured a +0.20% add-to-cart lift that was <span class="term" tabindex="0" aria-describedby="term-1">statistically significant<span class="term-tip" role="tooltip" id="term-1">A result unlikely to appear by chance if there were no real difference.</span></span><sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
+<p>Counting everyone who was assigned diluted the effect with people who never saw the change. A test can only find what its design lets it see, so the decisions you make before launch matter more than the analysis after.</p>
+<h2>Words to know</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means</th>
+<th>A quick example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A/B test</td>
+<td>Randomly split people into groups that see different versions, then compare the groups</td>
+<td>Old sign-up flow vs. new one</td>
+</tr>
+<tr>
+<td>Hypothesis</td>
+<td>What will change, for whom, by how much and why</td>
+<td>"A skip button will cut cancellations by a tenth"</td>
+</tr>
+<tr>
+<td>Primary metric</td>
+<td>The one metric the decision rests on, chosen before the test</td>
+<td>Share of subscribers who cancel within a month</td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>A metric that must not get worse</td>
+<td>Revenue per subscriber, crash rate</td>
+</tr>
+<tr>
+<td>Minimum detectable effect</td>
+<td>The smallest effect the test has a good chance of catching</td>
+<td>A drop from 6.0% to 5.4%</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>The chance the test detects a real effect at least as big as the minimum detectable effect; 80% is the usual target</td>
+<td>8 in 10</td>
+</tr>
+<tr>
+<td>Statistical significance</td>
+<td>A result unlikely to appear if there were no real difference</td>
+<td>A p-value below 0.05</td>
+</tr>
+<tr>
+<td>Novelty effect</td>
+<td>A lift that fades once the change stops being new</td>
+<td>Clicks on a redesigned button</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Five decisions before launch</h2>
+<p>Microsoft's experimentation team says the first step in designing an A/B experiment is to have a clear <span class="term" tabindex="0" aria-describedby="term-2">hypothesis<span class="term-tip" role="tooltip" id="term-2">Your best guess at the answer, stated so that data could prove it wrong.</span></span>, one the chosen metrics can prove or disprove<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>.</p>
+<p>Write these five down before the test starts:</p>
+<ol>
+<li><strong>Hypothesis.</strong> The change, who sees it, the effect you expect and the reason.</li>
+<li><strong>Unit and audience.</strong> What gets randomized (a user, an account, a store, a market) and who's analyzed: everyone assigned, or only those who reach the changed screen.</li>
+<li><strong>One <span class="term" tabindex="0" aria-describedby="term-3">primary metric<span class="term-tip" role="tooltip" id="term-3">The one metric an experiment&#x27;s decision rests on, chosen before the test starts.</span></span>, plus <span class="term" tabindex="0" aria-describedby="term-4">guardrails<span class="term-tip" role="tooltip" id="term-4">A number you watch to make sure a fix doesn&#x27;t cause harm somewhere else.</span></span>.</strong> The primary metric decides. Guardrails catch the ways the change could win on paper and still hurt.</li>
+<li><strong>Size.</strong> The smallest effect worth acting on, and how many people it takes to detect it.</li>
+<li><strong>Run time.</strong> Fixed in advance, in whole weeks, long enough to see whether the effect settles.</li>
+</ol>
+<h2>How big a test you need</h2>
+<p>Statistician Evan Miller gives a rule of thumb for sample size: 16 × σ² ÷ δ², where δ is the minimum effect you wish to detect and σ² is the sample variance you expect<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup>. Applied to each group, it gives roughly 80% power at the usual 5% significance level, and for a <span class="term" tabindex="0" aria-describedby="term-5">conversion rate<span class="term-tip" role="tooltip" id="term-5">The share of visitors or prospects who take an action, such as placing an order.</span></span> p, the variance is p × (1 − p).</p>
+<p>Because δ is squared, halving the effect you want to detect takes about four times the people. Small effects are expensive to detect.</p>
+<p>A worked example. An app converts 20% of trial users to paid and wants to detect a rise to 22%:</p>
+<ul>
+<li>Variance ≈ 0.21 × 0.79 ≈ 0.166, using the midpoint</li>
+<li>People per group ≈ 16 × 0.166 ÷ 0.02² ≈ 6,600</li>
+<li>At 1,000 new trial users a week, split two ways, that's about 13 weeks</li>
+</ul>
+<p>If the answer is "longer than the decision can wait," either test a bolder change, which has a bigger effect and needs fewer people, or decide without a test and say so.</p>
+<h2>What can fool you</h2>
+<p>Statistical significance rests on the <span class="term" tabindex="0" aria-describedby="term-6">p-value<span class="term-tip" role="tooltip" id="term-6">The chance of a result at least as extreme as the one observed if there were no real difference.</span></span>: the probability that, if there were no real difference, another sample would look at least as extreme as yours<sup class="fn"><a href="#src-4" aria-label="Source 4">4</a></sup>. A p-value below 0.05 is the usual bar, and four things can fool you:</p>
+<ul>
+<li><strong><span class="term" tabindex="0" aria-describedby="term-7">Peeking<span class="term-tip" role="tooltip" id="term-7">Checking a running test again and again and stopping when it looks good, which inflates false positives.</span></span>.</strong> Checking again and again and stopping when the result looks good inflates false positives. In Evan Miller's example, a test checked after every visitor and stopped as soon as it looks significant wrongly finds a significant result 26.1% of the time<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup>.</li>
+<li><strong>Novelty.</strong> Microsoft researchers describe novelty as the desire to use new technology that tends to diminish over time<sup class="fn"><a href="#src-5" aria-label="Source 5">5</a></sup>. A first-week lift can fade, so look at the effect week by week.</li>
+<li><strong>Spillover.</strong> Most methods assume there is no interference between groups. When treatment leaks into control, as when a member in the test messages a friend in the <span class="term" tabindex="0" aria-describedby="term-8">control group<span class="term-tip" role="tooltip" id="term-8">People or places deliberately left out of a change or campaign, to show what would have happened without it.</span></span>, the simple comparison of averages breaks<sup class="fn"><a href="#src-6" aria-label="Source 6">6</a></sup>. LinkedIn checked for this by splitting its network into 10,000 clusters and randomizing whole clusters alongside individuals<sup class="fn"><a href="#src-6" aria-label="Source 6">6</a></sup>.</li>
+<li><strong>A broken split.</strong> At Microsoft, an analysis found that about 6% of <span class="term" tabindex="0" aria-describedby="term-9">A/B tests<span class="term-tip" role="tooltip" id="term-9">An experiment that randomly splits people into groups that see different versions, then compares the groups.</span></span> have a <span class="term" tabindex="0" aria-describedby="term-10">sample ratio mismatch<span class="term-tip" role="tooltip" id="term-10">When the split of users between test groups differs from the one that was set up, usually a sign of a bug.</span></span>, where the share of users in each group differs significantly from the split that was set up<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>. Check the split before reading any result.</li>
+</ul>
+<h2>When not to test</h2>
+<p>Skip the A/B test when:</p>
+<ul>
+<li>Traffic can't detect the smallest effect you'd act on in the time you have.</li>
+<li>The decision won't change whatever the result, such as a legal fix.</li>
+<li>Randomizing would be unfair or unsafe, such as charging different customers different prices for the same item at the same time.</li>
+<li>The change is small and easy to reverse, and the team accepts that small harms may go unseen without a control group.</li>
+</ul>
+<h2>How each role uses it</h2>
+<p>The method is the same in every role. What gets randomized changes:</p>
+<ul>
+<li><strong>Brand manager.</strong> Shoppers in a store can't be split one by one, so the unit is a store or a market: a new pack in some stores against matched stores without it, or a price in some regions. Fewer units means only big effects show up, so test bold changes.</li>
+<li><strong>Product manager.</strong> The everyday case: randomize users or accounts in the app, judge on a primary metric picked in advance and watch guardrails such as crashes, refunds and revenue per user.</li>
+<li><strong>Product marketer.</strong> Landing pages, emails, pricing pages and onboarding messages. Traffic is often thin, so the sample-size math decides whether a test is worth running at all. The PMM path's lesson on <a href="../../pmm/positioning/message-testing.html">testing messages before launch</a> covers the qualitative tests that work with small samples.</li>
+</ul>
+<h2>Common traps</h2>
+<ul>
+<li><strong>Too many metrics.</strong> With enough metrics, one moves by chance. Pick one to decide on.</li>
+<li><strong>Measuring the wrong people.</strong> Wayfair's all-up result hid a real lift. Plan in advance whether you'll analyze only the people who reached the change.</li>
+<li><strong>Stopping at the first good day.</strong> Fix the run time before launch.</li>
+<li><strong>Testing a change too small to detect.</strong> Do the sample-size math first.</li>
+</ul>
+<h2>In an interview</h2>
+<p>When asked to design a test, give the hypothesis, the unit, the primary metric, two guardrails, the size and the run time, in that order. Then name one thing that could fool you, such as novelty or spillover, and how you'd check for it.</p>
+<figure class="video" data-video="z_52mUxb0_s" data-start="0" data-title="Quick introduction to A/B testing"><a class="video-link" href="https://www.youtube.com/watch?v=z_52mUxb0_s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/z_52mUxb0_s/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span><span class="sr-only">Play video: Quick introduction to A/B testing</span></a><figcaption><span class="video-title">Quick introduction to A/B testing</span> <span class="meta">Ronny Kohavi, Oct 2024 · 47 min · YouTube</span></figcaption></figure>
+<details class="check">
+<summary>Self-check: Pennywhistle&#x27;s app converts 8% of free-trial users to paid. You want to detect a rise to 9%. Roughly how many trial users do you need per group?</summary>
+<p>Use the midpoint, 8.5%: the variance is 0.085 × 0.915 ≈ 0.078. People per group ≈ 16 × 0.078 ÷ 0.01² ≈ 12,500. With two groups, that's about 25,000 trial users in all. If the app gets 2,000 a week, the test needs about three months, so a bolder change might be worth testing first.</p>
+</details>
+</article>
+<section class="check" data-quiz="skills/metrics-and-experiments/running-an-ab-test" aria-labelledby="check-h"><h2 id="check-h">Check your understanding</h2><p class="meta" data-quiz-score>3 questions. Pick an answer to see if you're right.</p><ol class="quiz"><li class="q" data-correct="1"><fieldset><legend>A team checks its test every morning and stops as soon as the result is significant. What's the risk?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q1" value="0"><span>None, as long as the final p-value is below 0.05</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q1" value="1"><span>The real chance of a false positive is much higher than the team thinks</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q1" value="2"><span>The test will always miss real effects</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q1" value="3"><span>The groups will become unequal in size</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>The real chance of a false positive is much higher than the team thinks.</strong> Each look is another chance for noise to cross the line. Fix the sample size in advance and read the result once.</p></details></li><li class="q" data-correct="1"><fieldset><legend>A test randomizes all app users, but only one in eight ever sees the changed screen. The overall result is flat. What's the best next step?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q2" value="0"><span>Call the change a failure</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q2" value="1"><span>Analyze the people who reached the changed screen, as planned before the test</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q2" value="2"><span>Extend the test until the overall result is significant</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q2" value="3"><span>Drop the guardrails to reduce noise</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Analyze the people who reached the changed screen, as planned before the test.</strong> Everyone else dilutes the effect. Analyzing the people who actually saw the change, decided in advance, measures it with much less noise.</p></details></li><li class="q" data-correct="2"><fieldset><legend>You want to detect an effect half as large as in your last test. Roughly how many people do you need?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q3" value="0"><span>The same number</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q3" value="1"><span>Twice as many</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q3" value="2"><span>About four times as many</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-running-an-ab-test-q3" value="3"><span>Half as many</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>About four times as many.</strong> The sample needed grows with the square of how small an effect you want to catch.</p></details></li></ol></section>
+<section class="lesson-done" aria-label="Finish this lesson">
+  <button type="button" class="btn big" data-mark-done="skills/metrics-and-experiments/running-an-ab-test">Mark as read</button>
+  <details class="note-box"><summary>Add a note</summary>
+    <label class="sr-only" for="note">Your note on this lesson</label>
+    <textarea id="note" rows="4" data-note="skills/metrics-and-experiments/running-an-ab-test" placeholder="What do you want to remember?"></textarea>
+    <p class="meta" data-note-status>Saved in this browser.</p>
+  </details>
+</section>
+    <section class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol><li id="src-1">Wayfair Tech Blog, <a href="https://www.aboutwayfair.com/careers/tech-blog/when-assigned-isnt-exposed-how-wayfair-uses-trigger-analysis-to-recover-hidden-test-signals" target="_blank" rel="noopener">When assigned isn't exposed: how Wayfair uses trigger analysis to recover hidden test signals</a> (Aug 2026)</li><li id="src-2">Microsoft Research, <a href="https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/" target="_blank" rel="noopener">Patterns of trustworthy experimentation: pre-experiment stage</a> (Jul 2020) and <a href="https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/" target="_blank" rel="noopener">Diagnosing sample ratio mismatch in A/B testing</a> (Sep 2020)</li><li id="src-3">Evan Miller, <a href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html" target="_blank" rel="noopener">How not to run an A/B test</a> (2010)</li><li id="src-4">OpenStax, <a href="https://openstax.org/books/introductory-statistics-2e/pages/9-4-rare-events-the-sample-decision-and-conclusion" target="_blank" rel="noopener">Introductory Statistics 2e, 9.4</a></li><li id="src-5">Sadeghi et al., <a href="https://arxiv.org/abs/2102.12893" target="_blank" rel="noopener">Novelty and primacy: a long-term estimator for online experiments</a>, arXiv (Feb 2021)</li><li id="src-6">LinkedIn Engineering, <a href="https://www.linkedin.com/blog/engineering/ab-testing-experimentation/detecting-interference-an-a-b-test-of-a-b-tests" target="_blank" rel="noopener">Detecting interference: an A/B test of A/B tests</a> (Jun 2019)</li></ol></section>
+    <nav class="pager" aria-label="Next and previous"><a class="prev" href="measuring-a-launch.html"><span class="label">Previous</span>Measuring a launch</a><a class="next" href="measuring-marketing.html"><span class="label">Next</span>Measuring marketing: holdouts, geo tests and mix models</a></nav>
+  </div>
+  <aside class="item-side c-neutral" aria-label="Metrics &amp; experiments">
+    <p class="side-h"><a href="../metrics-and-experiments.html">Skill module: Metrics &amp; experiments</a></p>
+    <ol><li class=""><a href="north-star-and-inputs.html" data-item="skills/metrics-and-experiments/north-star-and-inputs"><span class="ck" aria-hidden="true"></span><span class="num">1</span> The north star and what moves it</a></li><li class=""><a href="pick-the-metric.html" data-item="skills/metrics-and-experiments/pick-the-metric"><span class="ck" aria-hidden="true"></span><span class="num">2</span> Pick the metric for the question</a></li><li class=""><a href="funnels-and-retention.html" data-item="skills/metrics-and-experiments/funnels-and-retention"><span class="ck" aria-hidden="true"></span><span class="num">3</span> Funnels and retention: user funnels and purchase funnels</a></li><li class=""><a href="measuring-a-launch.html" data-item="skills/metrics-and-experiments/measuring-a-launch"><span class="ck" aria-hidden="true"></span><span class="num">4</span> Measuring a launch</a></li><li class="on"><a href="running-an-ab-test.html" data-item="skills/metrics-and-experiments/running-an-ab-test" aria-current="page"><span class="ck" aria-hidden="true"></span><span class="num">5</span> Running an A/B test</a></li><li class=""><a href="measuring-marketing.html" data-item="skills/metrics-and-experiments/measuring-marketing"><span class="ck" aria-hidden="true"></span><span class="num">6</span> Measuring marketing: holdouts, geo tests and mix models</a></li><li class=""><a href="should-we-ship-it.html" data-item="skills/metrics-and-experiments/should-we-ship-it"><span class="ck" aria-hidden="true"></span><span class="num">7</span> Reading a result: should we ship it?</a></li><li class=""><a href="cheat-sheet.html" data-item="skills/metrics-and-experiments/cheat-sheet"><span class="ck" aria-hidden="true"></span><span class="num">8</span> Cheat sheet: metrics and experiments on one page</a></li><li class=""><a href="drill-one-number-for-the-brand.html" data-item="skills/metrics-and-experiments/one-number-for-the-brand"><span class="ck" aria-hidden="true"></span><span class="num">D1</span> One number for the brand</a></li><li class=""><a href="drill-did-the-ad-work.html" data-item="skills/metrics-and-experiments/did-the-ad-work"><span class="ck" aria-hidden="true"></span><span class="num">D2</span> Did the ad work?</a></li><li class=""><a href="drill-design-the-skip-test.html" data-item="skills/metrics-and-experiments/design-the-skip-test"><span class="ck" aria-hidden="true"></span><span class="num">D3</span> Design the skip test</a></li><li class=""><a href="drill-ship-it-or-not.html" data-item="skills/metrics-and-experiments/ship-it-or-not"><span class="ck" aria-hidden="true"></span><span class="num">D4</span> Ship it or not?</a></li><li class=""><a href="drill-last-launch-next-launch.html" data-item="skills/metrics-and-experiments/last-launch-next-launch"><span class="ck" aria-hidden="true"></span><span class="num">D5</span> Last launch, next launch</a></li><li class=""><a href="drill-pick-the-headline.html" data-item="skills/metrics-and-experiments/pick-the-headline"><span class="ck" aria-hidden="true"></span><span class="num">D6</span> Pick the headline</a></li></ol>
+  </aside>
+</div>
+</main>
+<footer class="hub-foot">
+  <p>Built by <a href="https://vanessagershbein.com">Vanessa Gershbein</a>. Lessons are drafted with AI help and edited by her. Small numbers in the text point to the sources at the bottom of each page.</p>
+  <p>Your progress is saved in this browser only.</p>
+</footer>
+</div>
+<script src="../../assets/hub-data.js?v=cb8a8fde"></script>
+<script src="../../assets/app.js?v=cb8a8fde"></script>
+</body>
+</html>

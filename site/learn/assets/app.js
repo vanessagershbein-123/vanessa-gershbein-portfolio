@@ -238,6 +238,24 @@
     }
   }
 
+  // ---------- practice pop-ups: questions open in a dialog over the lesson ----------
+  function setupPractice() {
+    $$('[data-practice-open]').forEach(function (btn) {
+      var dlg = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!dlg) return;
+      var modal = typeof dlg.showModal === 'function';
+      function shut() { if (modal) dlg.close(); else dlg.open = false; }
+      btn.addEventListener('click', function () {
+        if (modal) dlg.showModal(); else dlg.open = true;
+      });
+      var x = dlg.querySelector('[data-practice-close]');
+      if (x) x.addEventListener('click', shut);
+      // a click on the dimmed backdrop (the dialog itself, outside its box) closes it
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });
+      dlg.addEventListener('close', function () { btn.focus(); });
+    });
+  }
+
   // ---------- concept check ----------
   function setupQuiz() {
     var box = $('[data-quiz]');
@@ -765,7 +783,7 @@
     function blocks() {
       var out = [];
       $$('h2, h3, h4, p, li, figure.chart, .table-wrap, details.check > summary', root).forEach(function (el) {
-        if (el.closest('[hidden], figure.video')) return;
+        if (el.closest('[hidden], figure.video, dialog')) return;
         if (el.matches('figure.chart')) {
           var t = $('.chart-title', el);
           out.push({ el: el, text: (t ? t.textContent.trim() + '. ' : '') + 'Chart follows.' });
@@ -895,7 +913,7 @@
   // ---------- boot ----------
   paintCommon();
   if (KIND === 'home') paintHome();
-  if (KIND === 'lesson') { setupLesson(); setupQuiz(); setupListen(); }
+  if (KIND === 'lesson') { setupLesson(); setupQuiz(); setupPractice(); setupListen(); }
   if (KIND === 'drill') { setupDrill(); setupListen(); }
   if (KIND === 'review') paintReview();
   if (KIND === 'notes') setupNotes();

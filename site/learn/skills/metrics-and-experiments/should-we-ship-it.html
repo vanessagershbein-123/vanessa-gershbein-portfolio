@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a result: should we ship it? · Learning Hub</title>
+<meta name="description" content="Turn a test or campaign result into a decision by checking significance against size, guardrails, segments and before-and-after traps.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css?v=cb8a8fde">
+</head>
+<body data-root="../../" data-page="skills/metrics-and-experiments/should-we-ship-it" data-kind="lesson" data-path="skills">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="hub-head">
+  <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Learning Hub</a>
+  <nav aria-label="Learning Hub"><details class="nav-menu" data-nav-menu><summary>Paths</summary><div class="menu"><a href="../../pmm/index.html" class="c-pmm" data-nav="pmm"><span class="path-chip">PMM</span>Product Marketing</a><a href="../../bm/index.html" class="c-bm" data-nav="bm"><span class="path-chip">Brand</span>Brand Management</a><span class="soon c-pm"><span class="path-chip">PM</span>Product Management<span class="meta">Coming soon</span></span></div></details><details class="nav-menu" data-nav-menu><summary class="on">Skills</summary><div class="menu"><a href="../../skills/index.html">All skills</a><hr><a href="../../skills/business-math.html">Business math</a><a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/structuring-a-case.html">Structuring a case</a><a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a><a href="../../skills/metrics-and-experiments.html">Metrics &amp; experiments</a><a href="../../skills/interviews-and-career.html">Interviews &amp; career</a></div></details><a href="../../review.html" data-nav="review">Review<span class="due-count" data-due-count hidden></span></a><a href="../../notes.html" data-nav="notes">Notes</a><a href="../../glossary.html" data-nav="glossary">Glossary</a><a href="../../roadmap.html" data-nav="roadmap">What&#x27;s coming</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Learning Hub</a> <a href="../../skills/index.html">Skills</a> <a href="../../skills/metrics-and-experiments.html">Metrics &amp; experiments</a> <span>Lesson 7</span></nav>
+<div class="item-layout">
+  <div class="item-main">
+    <header class="item-head c-neutral">
+      <h1>Reading a result: should we ship it?</h1>
+      <p class="item-meta"><span class="path-chip">Skill</span><span>Lesson 7</span><span>13 min</span></p>
+      <p class="goal"><strong>Goal:</strong> Turn a test or campaign result into a decision by checking significance against size, guardrails, segments and before-and-after traps.</p>
+      <p class="skill-chips"><span class="label-s">Skills:</span> <a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/structuring-a-case.html">Structuring a case</a></p>
+    </header>
+    
+<article class="lesson prose">
+  <p>Most tests don't produce a winner. In the two Spotify groups that run about 80% of its experiments, about 12% of tests are wins, but about 64% produce a result the team can learn from and act on<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
+<p>When Microsoft's experimentation team tested a change to its own infrastructure, it expected requests to slow by 30-40ms, about 5-10%<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>. Instead, on some screens the time until users saw something useful doubled, so the team fixed the cause and shipped to 100% once it had an acceptable result<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>.</p>
+<p>A result is more than "did the number go up." Spotify counts a clear no as useful, and Microsoft's change shipped safely because its <span class="term" tabindex="0" aria-describedby="term-1">scorecard<span class="term-tip" role="tooltip" id="term-1">The sheet an interviewer fills in, describing what a weak and a strong answer sound like for each skill being scored.</span></span> caught what nobody expected.</p>
+<h2>Words to know</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means</th>
+<th>A quick example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statistical significance</td>
+<td>A difference this big would be unlikely if there were no real effect</td>
+<td>p = 0.01</td>
+</tr>
+<tr>
+<td>Practical significance</td>
+<td>The difference is big enough to be worth acting on</td>
+<td>A lift that covers the cost of the change</td>
+</tr>
+<tr>
+<td>Non-inferiority</td>
+<td>Evidence that a metric got no worse than an agreed margin</td>
+<td>Load time no more than 2% slower</td>
+</tr>
+<tr>
+<td>Segment</td>
+<td>A slice of users, such as a device, country or new vs. returning</td>
+<td>iPhone users</td>
+</tr>
+<tr>
+<td>Pre/post comparison</td>
+<td>Comparing before a launch with after it, with no control group</td>
+<td>"Sales rose after the ad"</td>
+</tr>
+<tr>
+<td>Simpson's paradox</td>
+<td>A pattern that flips when you split the data into groups</td>
+<td>Better overall, worse in every segment</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Significant isn't the same as important</h2>
+<p>Nielsen Norman Group gives an example: imagine your product team tweaks a form field and errors drop by 0.03%<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup>. With a massive sample size, that microscopic change might produce a <span class="term" tabindex="0" aria-describedby="term-2">p-value<span class="term-tip" role="tooltip" id="term-2">The chance of a result at least as extreme as the one observed if there were no real difference.</span></span> below 0.001<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup>. The result is real, and nobody would notice it. With millions of users, even small differences can be significant, so ask two questions: is the difference real, and is it big enough to pay for the change and its upkeep?</p>
+<h2>Guardrails: "no worse" is the bar</h2>
+<p>Spotify's rule is to ship only if the treatment is significantly superior to control on at least one success metric<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>. Its <span class="term" tabindex="0" aria-describedby="term-3">guardrails<span class="term-tip" role="tooltip" id="term-3">A number you watch to make sure a fix doesn&#x27;t cause harm somewhere else.</span></span> don't have to improve. The test is for evidence that they aren't getting worse by more than a margin agreed in advance.</p>
+<h2>Slicing after the fact</h2>
+<p>Penn State's statistics course notes that if you ran 100 tests at the 0.05 level where nothing real was going on, you'd expect to find about 5 false positives<sup class="fn"><a href="#src-4" aria-label="Source 4">4</a></sup>. Every segment you check after the fact is another test. Name the segments you care about before the test, and treat a surprise segment "win" as an idea for the next test.</p>
+<p>Testing several things at once raises the same problem. One standard fix is the <span class="term" tabindex="0" aria-describedby="term-4">Bonferroni method<span class="term-tip" role="tooltip" id="term-4">Making the significance bar stricter by dividing it by the number of comparisons.</span></span>, which divides the significance bar by the number of comparisons<sup class="fn"><a href="#src-4" aria-label="Source 4">4</a></sup>.</p>
+<h2>When the totals lie</h2>
+<p><span class="term" tabindex="0" aria-describedby="term-5">Simpson's paradox<span class="term-tip" role="tooltip" id="term-5">When a pattern in the totals disappears or reverses once the data is split into groups.</span></span> is when an association between two variables emerges, disappears or reverses once a population is divided into subgroups<sup class="fn"><a href="#src-5" aria-label="Source 5">5</a></sup>. In a test, it usually means the groups ended up with a different mix of users, such as when traffic was reallocated partway through.</p>
+<p>An illustration with invented numbers:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Control</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iPhone users</td>
+<td>1,000 at 10.0%</td>
+<td>3,000 at 9.5%</td>
+</tr>
+<tr>
+<td>Android users</td>
+<td>3,000 at 4.0%</td>
+<td>1,000 at 3.8%</td>
+</tr>
+<tr>
+<td>Overall</td>
+<td>5.5%</td>
+<td>8.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The treatment is worse on both phones but better overall, only because it got more iPhone users, who convert more. A randomized split shouldn't produce that mix, so a lopsided mix points to a broken split.</p>
+<h2>Before-and-after isn't a test</h2>
+<p>When a metric rises after a launch, other things changed too: the season, prices, marketing and competitors. eBay's researchers showed how much this matters: because search clicks and purchases are <span class="term" tabindex="0" aria-describedby="term-6">correlated<span class="term-tip" role="tooltip" id="term-6">How tightly two measures move together in a straight line, from −1 to 1.</span></span>, returns from paid search were a fraction of conventional non-experimental estimates<sup class="fn"><a href="#src-6" aria-label="Source 6">6</a></sup>. A <span class="term" tabindex="0" aria-describedby="term-7">control group<span class="term-tip" role="tooltip" id="term-7">People or places deliberately left out of a change or campaign, to show what would have happened without it.</span></span> running at the same time absorbs all of those other changes. Without one, adjust for what you can measure and present the result as a range. The brand path's drill <a href="../../bm/media/drill-the-agency-says-it-worked.html">The agency says the campaign worked</a> practices exactly that.</p>
+<h2>A ship checklist</h2>
+<p>Before you say "ship it," check five things:</p>
+<ol>
+<li>The split came out as planned.</li>
+<li>The <span class="term" tabindex="0" aria-describedby="term-8">primary metric<span class="term-tip" role="tooltip" id="term-8">The one metric an experiment&#x27;s decision rests on, chosen before the test starts.</span></span> moved, significantly and by enough to matter.</li>
+<li>Every guardrail held.</li>
+<li>The effect holds steady from week to week.</li>
+<li>Any segment claims were planned before the test.</li>
+</ol>
+<p>Then choose one of four calls: ship, run longer, change it and test again, or stop. Saying which, and why, is the answer.</p>
+<h2>How each role uses it</h2>
+<p>The same reading applies to every kind of result:</p>
+<ul>
+<li><strong>Brand manager.</strong> Reading an in-store test or a test market. With a few dozen stores, only a large lift is detectable, so a flat result often means "too small to see," which isn't the same as "no effect."</li>
+<li><strong>Product manager.</strong> The ship decision on app experiments: the primary metric, guardrails, novelty and segments, in that order.</li>
+<li><strong>Product marketer.</strong> Message, email and creative tests, where gaps between versions are often small. A "winner" by a fraction of a point usually isn't one, which is the point of the drill <a href="drill-pick-the-headline.html">Pick the headline</a>.</li>
+</ul>
+<h2>Common traps</h2>
+<ul>
+<li><strong>Shipping on significance alone.</strong> Check the size and the guardrails too.</li>
+<li><strong>Crowning a segment.</strong> Treat a slice you found after the fact as an idea for the next test.</li>
+<li><strong>Reading the total only.</strong> Look at the result week by week and by planned segment.</li>
+<li><strong>Hiding a no.</strong> A clear null result saves the team from building more of the wrong thing.</li>
+</ul>
+<h2>In an interview</h2>
+<p>When you're handed a result, say whether you trust the data, then whether it matters, then what you'd do, in three sentences. End with the decision and what would change your mind.</p>
+<figure class="video" data-video="xYvWbELefjY" data-start="0" data-title="Practical vs. statistical significance"><a class="video-link" href="https://www.youtube.com/watch?v=xYvWbELefjY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/xYvWbELefjY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span><span class="sr-only">Play video: Practical vs. statistical significance</span></a><figcaption><span class="video-title">Practical vs. statistical significance</span> <span class="meta">NN/g, Sep 2024 · 3 min · YouTube</span></figcaption></figure>
+<details class="check">
+<summary>Self-check: A test across all 3 million of an app&#x27;s users shows orders up 0.2%, with p = 0.01. Running the new feature costs about $200,000 a year, and each extra order is worth about $1 of profit. Users place about 2 orders a month. Ship it?</summary>
+<p>Shipped to all 3 million users: 3 million × 2 orders × 12 months ≈ 72 million orders a year. A 0.2% lift is about 144,000 extra orders, or about $144,000 of profit. That's less than the $200,000 cost, so the result is real but not worth it as built. I'd look for a cheaper way to run it.</p>
+</details>
+</article>
+<section class="check" data-quiz="skills/metrics-and-experiments/should-we-ship-it" aria-labelledby="check-h"><h2 id="check-h">Check your understanding</h2><p class="meta" data-quiz-score>3 questions. Pick an answer to see if you're right.</p><ol class="quiz"><li class="q" data-correct="1"><fieldset><legend>An experiment with 8 million users shows a statistically significant 0.3% lift. What should you ask next?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q1" value="0"><span>Nothing; significant means ship</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q1" value="1"><span>Whether a lift that small is worth the cost of the change</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q1" value="2"><span>Whether the p-value is below 0.5</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q1" value="3"><span>Whether to drop the guardrails</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Whether a lift that small is worth the cost of the change.</strong> With huge samples, tiny differences become significant. The business question is whether the size matters.</p></details></li><li class="q" data-correct="1"><fieldset><legend>After a test, an analyst finds the new design won among Android users aged 25 to 34, out of 30 segments checked. What's the right reading?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q2" value="0"><span>Ship to that segment</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q2" value="1"><span>Treat it as a hypothesis for a new test, since some of 30 segments will "win" by chance</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q2" value="2"><span>Ship to everyone</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q2" value="3"><span>Ignore it completely</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Treat it as a hypothesis for a new test, since some of 30 segments will "win" by chance.</strong> Checking many segments makes a chance winner likely. Test it directly before acting.</p></details></li><li class="q" data-correct="1"><fieldset><legend>Sales rose 9% the month after a new ad launched. The ad had no control group. What's the strongest next step?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q3" value="0"><span>Credit the ad with the 9%</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q3" value="1"><span>Check what else changed that month, such as season, price and distribution, and compare with a group that didn't see the ad if one exists</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q3" value="2"><span>Run the ad again to confirm</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-should-we-ship-it-q3" value="3"><span>Ignore sales and use awareness only</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Check what else changed that month, such as season, price and distribution, and compare with a group that didn't see the ad if one exists.</strong> A before-and-after change mixes the ad's effect with everything else that changed. A comparison group or adjustments separate them.</p></details></li></ol></section>
+<section class="lesson-done" aria-label="Finish this lesson">
+  <button type="button" class="btn big" data-mark-done="skills/metrics-and-experiments/should-we-ship-it">Mark as read</button>
+  <details class="note-box"><summary>Add a note</summary>
+    <label class="sr-only" for="note">Your note on this lesson</label>
+    <textarea id="note" rows="4" data-note="skills/metrics-and-experiments/should-we-ship-it" placeholder="What do you want to remember?"></textarea>
+    <p class="meta" data-note-status>Saved in this browser.</p>
+  </details>
+</section>
+    <section class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol><li id="src-1">Spotify Engineering, <a href="https://engineering.atspotify.com/2025/9/spotifys-experiments-with-learning-framework" target="_blank" rel="noopener">Spotify's experiments with learning framework</a> (Sep 2025) and <a href="https://engineering.atspotify.com/2024/3/risk-aware-product-decisions-in-a-b-tests-with-multiple-metrics" target="_blank" rel="noopener">Risk-aware product decisions in A/B tests with multiple metrics</a> (Mar 2024)</li><li id="src-2">Microsoft Research, <a href="https://www.microsoft.com/en-us/research/articles/a-b-testing-infrastructure-changes-at-microsoft-exp/" target="_blank" rel="noopener">A/B testing infrastructure changes at Microsoft ExP</a> (Jan 2024)</li><li id="src-3">Nielsen Norman Group, <a href="https://www.nngroup.com/articles/practical-significance/" target="_blank" rel="noopener">Practical significance</a> (Mar 2026)</li><li id="src-4">Penn State, <a href="https://online.stat.psu.edu/stat200/Lesson06.html" target="_blank" rel="noopener">STAT 200, Lesson 6</a></li><li id="src-5">Stanford Encyclopedia of Philosophy, <a href="https://plato.stanford.edu/entries/paradox-simpson/" target="_blank" rel="noopener">Simpson's paradox</a></li><li id="src-6">Blake, Nosko and Tadelis (eBay Research Labs), <a href="https://www.nber.org/papers/w20171" target="_blank" rel="noopener">Consumer heterogeneity and paid search effectiveness</a>, NBER working paper (2014)</li></ol></section>
+    <nav class="pager" aria-label="Next and previous"><a class="prev" href="measuring-marketing.html"><span class="label">Previous</span>Measuring marketing: holdouts, geo tests and mix models</a><a class="next" href="cheat-sheet.html"><span class="label">Next</span>Cheat sheet: metrics and experiments on one page</a></nav>
+  </div>
+  <aside class="item-side c-neutral" aria-label="Metrics &amp; experiments">
+    <p class="side-h"><a href="../metrics-and-experiments.html">Skill module: Metrics &amp; experiments</a></p>
+    <ol><li class=""><a href="north-star-and-inputs.html" data-item="skills/metrics-and-experiments/north-star-and-inputs"><span class="ck" aria-hidden="true"></span><span class="num">1</span> The north star and what moves it</a></li><li class=""><a href="pick-the-metric.html" data-item="skills/metrics-and-experiments/pick-the-metric"><span class="ck" aria-hidden="true"></span><span class="num">2</span> Pick the metric for the question</a></li><li class=""><a href="funnels-and-retention.html" data-item="skills/metrics-and-experiments/funnels-and-retention"><span class="ck" aria-hidden="true"></span><span class="num">3</span> Funnels and retention: user funnels and purchase funnels</a></li><li class=""><a href="measuring-a-launch.html" data-item="skills/metrics-and-experiments/measuring-a-launch"><span class="ck" aria-hidden="true"></span><span class="num">4</span> Measuring a launch</a></li><li class=""><a href="running-an-ab-test.html" data-item="skills/metrics-and-experiments/running-an-ab-test"><span class="ck" aria-hidden="true"></span><span class="num">5</span> Running an A/B test</a></li><li class=""><a href="measuring-marketing.html" data-item="skills/metrics-and-experiments/measuring-marketing"><span class="ck" aria-hidden="true"></span><span class="num">6</span> Measuring marketing: holdouts, geo tests and mix models</a></li><li class="on"><a href="should-we-ship-it.html" data-item="skills/metrics-and-experiments/should-we-ship-it" aria-current="page"><span class="ck" aria-hidden="true"></span><span class="num">7</span> Reading a result: should we ship it?</a></li><li class=""><a href="cheat-sheet.html" data-item="skills/metrics-and-experiments/cheat-sheet"><span class="ck" aria-hidden="true"></span><span class="num">8</span> Cheat sheet: metrics and experiments on one page</a></li><li class=""><a href="drill-one-number-for-the-brand.html" data-item="skills/metrics-and-experiments/one-number-for-the-brand"><span class="ck" aria-hidden="true"></span><span class="num">D1</span> One number for the brand</a></li><li class=""><a href="drill-did-the-ad-work.html" data-item="skills/metrics-and-experiments/did-the-ad-work"><span class="ck" aria-hidden="true"></span><span class="num">D2</span> Did the ad work?</a></li><li class=""><a href="drill-design-the-skip-test.html" data-item="skills/metrics-and-experiments/design-the-skip-test"><span class="ck" aria-hidden="true"></span><span class="num">D3</span> Design the skip test</a></li><li class=""><a href="drill-ship-it-or-not.html" data-item="skills/metrics-and-experiments/ship-it-or-not"><span class="ck" aria-hidden="true"></span><span class="num">D4</span> Ship it or not?</a></li><li class=""><a href="drill-last-launch-next-launch.html" data-item="skills/metrics-and-experiments/last-launch-next-launch"><span class="ck" aria-hidden="true"></span><span class="num">D5</span> Last launch, next launch</a></li><li class=""><a href="drill-pick-the-headline.html" data-item="skills/metrics-and-experiments/pick-the-headline"><span class="ck" aria-hidden="true"></span><span class="num">D6</span> Pick the headline</a></li></ol>
+  </aside>
+</div>
+</main>
+<footer class="hub-foot">
+  <p>Built by <a href="https://vanessagershbein.com">Vanessa Gershbein</a>. Lessons are drafted with AI help and edited by her. Small numbers in the text point to the sources at the bottom of each page.</p>
+  <p>Your progress is saved in this browser only.</p>
+</footer>
+</div>
+<script src="../../assets/hub-data.js?v=cb8a8fde"></script>
+<script src="../../assets/app.js?v=cb8a8fde"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring marketing: holdouts, geo tests and mix models · Learning Hub</title>
+<meta name="description" content="Work out what a campaign actually added, using control groups, geo tests and marketing mix models, and know where click-based attribution falls short.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css?v=cb8a8fde">
+</head>
+<body data-root="../../" data-page="skills/metrics-and-experiments/measuring-marketing" data-kind="lesson" data-path="skills">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="hub-head">
+  <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Learning Hub</a>
+  <nav aria-label="Learning Hub"><details class="nav-menu" data-nav-menu><summary>Paths</summary><div class="menu"><a href="../../pmm/index.html" class="c-pmm" data-nav="pmm"><span class="path-chip">PMM</span>Product Marketing</a><a href="../../bm/index.html" class="c-bm" data-nav="bm"><span class="path-chip">Brand</span>Brand Management</a><span class="soon c-pm"><span class="path-chip">PM</span>Product Management<span class="meta">Coming soon</span></span></div></details><details class="nav-menu" data-nav-menu><summary class="on">Skills</summary><div class="menu"><a href="../../skills/index.html">All skills</a><hr><a href="../../skills/business-math.html">Business math</a><a href="../../skills/data-and-charts.html">Data &amp; charts</a><a href="../../skills/structuring-a-case.html">Structuring a case</a><a href="../../skills/sizing-and-forecasting.html">Sizing &amp; forecasting</a><a href="../../skills/metrics-and-experiments.html">Metrics &amp; experiments</a><a href="../../skills/interviews-and-career.html">Interviews &amp; career</a></div></details><a href="../../review.html" data-nav="review">Review<span class="due-count" data-due-count hidden></span></a><a href="../../notes.html" data-nav="notes">Notes</a><a href="../../glossary.html" data-nav="glossary">Glossary</a><a href="../../roadmap.html" data-nav="roadmap">What&#x27;s coming</a></nav>
+</header>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Learning Hub</a> <a href="../../skills/index.html">Skills</a> <a href="../../skills/metrics-and-experiments.html">Metrics &amp; experiments</a> <span>Lesson 6</span></nav>
+<div class="item-layout">
+  <div class="item-main">
+    <header class="item-head c-neutral">
+      <h1>Measuring marketing: holdouts, geo tests and mix models</h1>
+      <p class="item-meta"><span class="path-chip">Skill</span><span>Lesson 6</span><span>14 min</span></p>
+      <p class="goal"><strong>Goal:</strong> Work out what a campaign actually added, using control groups, geo tests and marketing mix models, and know where click-based attribution falls short.</p>
+      <p class="skill-chips"><span class="label-s">Skills:</span> <a href="../../skills/business-math.html">Business math</a><a href="../../skills/data-and-charts.html">Data &amp; charts</a></p>
+    </header>
+    
+<article class="lesson prose">
+  <p>eBay's researchers ran large field experiments on the company's search ads. As an extreme case, they found that brand-keyword ads had no measurable short-term benefits<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>. Across paid search, the returns they measured were a fraction of conventional non-experimental estimates<sup class="fn"><a href="#src-1" aria-label="Source 1">1</a></sup>.</p>
+<p>Diageo, the drinks company, used measurement to spend more wisely. It set out to deliver an extra £100m in profit from marketing, built a tool called Marketing Catalyst to advise its marketers on effective spending, and, by the IPA's estimate, produced more than twice its target and returned its investment 16 times over<sup class="fn"><a href="#src-2" aria-label="Source 2">2</a></sup>.</p>
+<p>Both asked what the spending added. eBay found that much of its search spending added little, and Diageo used what it measured to move money toward what worked. Measuring marketing means measuring the difference the money made, not the sales that came after it.</p>
+<h2>Words to know</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means</th>
+<th>A quick example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incrementality</td>
+<td>Sales or sign-ups that wouldn't have happened without the marketing</td>
+<td>Buyers who bought because of the ad</td>
+</tr>
+<tr>
+<td>Control or holdout group</td>
+<td>People or places deliberately left out, to show what happens without the marketing</td>
+<td>Ten markets with no TV</td>
+</tr>
+<tr>
+<td>Geo test</td>
+<td>An experiment that compares regions with and without the marketing</td>
+<td>Matched markets</td>
+</tr>
+<tr>
+<td>Marketing mix model (MMM)</td>
+<td>A statistical model that estimates each channel's contribution from a few years of weekly data</td>
+<td>TV, search, social, price and promotions in one model</td>
+</tr>
+<tr>
+<td>Attribution</td>
+<td>Giving credit for a sale to the ads a person saw or clicked before buying</td>
+<td>Last-click credit to a search ad</td>
+</tr>
+<tr>
+<td>Brand building vs. activation</td>
+<td>Advertising that builds memory over time vs. advertising that prompts a sale now</td>
+<td>A TV campaign vs. a coupon</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Three ways to measure, and what each is for</h2>
+<p>Tests can split people or places. Google's researchers call the <span class="term" tabindex="0" aria-describedby="term-1">geo experiment<span class="term-tip" role="tooltip" id="term-1">An experiment that compares regions with and without a campaign.</span></span> a crucial, privacy-conscious option for measuring media effectiveness<sup class="fn"><a href="#src-3" aria-label="Source 3">3</a></sup>. Google made Meridian, its open-source <span class="term" tabindex="0" aria-describedby="term-2">marketing mix model<span class="term-tip" role="tooltip" id="term-2">A statistical model that splits sales into what each driver added: media, price, promotion, distribution and more.</span></span>, available to all marketers, and says the model can be calibrated with real-world results<sup class="fn"><a href="#src-4" aria-label="Source 4">4</a></sup>.</p>
+<p>Each method answers a different question:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Question it answers</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holdout or user-level test</td>
+<td>Did this campaign add sales or sign-ups?</td>
+<td>Clean cause and effect</td>
+<td>Needs control over who sees the ad</td>
+</tr>
+<tr>
+<td>Geo test</td>
+<td>Did spending in these regions add sales?</td>
+<td>Works for TV, outdoor and stores</td>
+<td>Few regions, so only big effects show</td>
+</tr>
+<tr>
+<td>Marketing mix model</td>
+<td>How much did each channel add over two or three years?</td>
+<td>Covers every channel, plus price and season</td>
+<td>Correlational unless calibrated with tests</td>
+</tr>
+<tr>
+<td>Attribution</td>
+<td>Which ads did buyers see or click before buying?</td>
+<td>Fast and detailed</td>
+<td>Credits ads for sales that would have happened anyway</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common answer in interviews is to use all three: a mix model to set the budget, experiments to check it and <span class="term" tabindex="0" aria-describedby="term-3">attribution<span class="term-tip" role="tooltip" id="term-3">Giving credit for a sale to the ads a person saw or clicked before buying.</span></span> to tune campaigns week to week.</p>
+<h2>Why click-based attribution falls short</h2>
+<p>Clicks record who clicked an ad before buying, not who bought because of it. eBay's experiment showed the gap, and tracking has also become harder. Apple requires apps on iOS 14.5 or later to receive the user's permission through App Tracking Transparency before tracking them<sup class="fn"><a href="#src-5" aria-label="Source 5">5</a></sup>. Google retired its first click, linear, time decay and position-based attribution models, saying less than 3% of Google Ads web conversions used them<sup class="fn"><a href="#src-6" aria-label="Source 6">6</a></sup>.</p>
+<h2>Short-term vs. long-term</h2>
+<p>In Les Binet and Peter Field's study The Long and the Short of It, the optimum budget ratio was 60:40 between brand building and <span class="term" tabindex="0" aria-describedby="term-4">activation<span class="term-tip" role="tooltip" id="term-4">A new user completing the first action that shows the product&#x27;s value.</span></span><sup class="fn"><a href="#src-7" aria-label="Source 7">7</a></sup>. Kantar found that in one case, 75% of a campaign's total sales impact was still visible 50 weeks after launch<sup class="fn"><a href="#src-8" aria-label="Source 8">8</a></sup>.</p>
+<p>So a six-week read undercounts brand advertising. Read the result again months later, and check whether the campaign brought in new buyers, since that's how most brands grow.</p>
+<h2>How each role uses it</h2>
+<p>Each role measures a different kind of spending:</p>
+<ul>
+<li><strong>Brand manager.</strong> TV, streaming, <span class="term" tabindex="0" aria-describedby="term-5">retail media<span class="term-tip" role="tooltip" id="term-5">Ads a retailer sells on its website, app, stores and partner sites, targeted with its shopper data.</span></span> and trade promotions, through geo tests and a mix model, read over months as well as weeks. The brand path's lesson on <a href="../../bm/media/media-planning-and-measurement.html">media planning and measuring what worked</a> and its drill <a href="../../bm/media/drill-the-agency-says-it-worked.html">The agency says the campaign worked</a> cover the case with no <span class="term" tabindex="0" aria-describedby="term-6">control group<span class="term-tip" role="tooltip" id="term-6">People or places deliberately left out of a change or campaign, to show what would have happened without it.</span></span>. This module's drill <a href="drill-did-the-ad-work.html">Did the ad work?</a> covers the case with one.</li>
+<li><strong>Product manager.</strong> Growth features such as notifications, referral programs and onboarding emails. Keep a small group that never gets them, and compare over months, not days.</li>
+<li><strong>Product marketer.</strong> Paid acquisition for launches. Use attribution to tune campaigns in flight, holdouts or geo tests to check that the channel adds anything, and the mix model's view when setting next quarter's budget.</li>
+</ul>
+<h2>Common traps</h2>
+<ul>
+<li><strong>Crediting the campaign with all the growth.</strong> Season, price, distribution and competitors move sales too.</li>
+<li><strong>Trusting last-click alone.</strong> It rewards ads shown to people already about to buy, like branded search.</li>
+<li><strong>Reading TV after six weeks only.</strong> Much of the effect comes later.</li>
+<li><strong>Testing in markets that don't match.</strong> Check that test and control markets moved together before the campaign.</li>
+</ul>
+<h2>In an interview</h2>
+<p>When asked whether a campaign worked, ask what would have happened without it, and name how you'd find out: a control group, a geo test or a mix model. Then say how you'd judge it, such as margin added against spending, and when you'd read it again.</p>
+<figure class="video" data-video="0TOa-NSxgQY" data-start="0" data-title="The ultimate marketing measurement showdown: attribution vs. MMM vs. incrementality"><a class="video-link" href="https://www.youtube.com/watch?v=0TOa-NSxgQY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0TOa-NSxgQY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span><span class="sr-only">Play video: The ultimate marketing measurement showdown: attribution vs. MMM vs. incrementality</span></a><figcaption><span class="video-title">The ultimate marketing measurement showdown: attribution vs. MMM vs. incrementality</span> <span class="meta">Haus, Apr 2024 · 36 min · YouTube</span></figcaption></figure>
+<details class="check">
+<summary>Self-check: A retailer&#x27;s attribution report credits paid search, mostly ads on its own brand name, with $2 million of its $20 million of quarterly sales. In a two-week holdout, search ads were paused in a random 10% of regions, and sales there fell 1% against the other regions. What do you conclude?</summary>
+<p>If search really produced 10% of sales, pausing it should have cut sales by about 10%. A 1% drop means only about a tenth of the credited sales were <span class="term" tabindex="0" aria-describedby="term-7">incremental<span class="term-tip" role="tooltip" id="term-7">The sales or sign-ups that wouldn&#x27;t have happened without a piece of marketing.</span></span>, roughly $200,000 a quarter. People searching for the retailer by name mostly found it anyway. I'd cut spending on branded terms, test non-branded terms the same way, and repeat the holdout over a longer period before a big cut.</p>
+</details>
+</article>
+<section class="check" data-quiz="skills/metrics-and-experiments/measuring-marketing" aria-labelledby="check-h"><h2 id="check-h">Check your understanding</h2><p class="meta" data-quiz-score>3 questions. Pick an answer to see if you're right.</p><ol class="quiz"><li class="q" data-correct="1"><fieldset><legend>What does a holdout group tell you that attribution can't?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q1" value="0"><span>Which ad people clicked first</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q1" value="1"><span>What would have happened without the marketing</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q1" value="2"><span>The cost per click</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q1" value="3"><span>Which creative people liked</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>What would have happened without the marketing.</strong> Comparing with a group that didn't see the marketing isolates what the marketing added.</p></details></li><li class="q" data-correct="2"><fieldset><legend>A brand wants to measure a national broadcast TV campaign. Which method fits best?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q2" value="0"><span>A user-level A/B test</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q2" value="1"><span>Last-click attribution</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q2" value="2"><span>A marketing mix model, or a geo test that holds the ads back in some matched markets</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q2" value="3"><span>A customer survey only</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>A marketing mix model, or a geo test that holds the ads back in some matched markets.</strong> Broadcast TV can't be withheld from individual viewers, so the comparison has to be between regions or modeled over time.</p></details></li><li class="q" data-correct="1"><fieldset><legend>Why can a six-week read understate a brand campaign?</legend><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q3" value="0"><span>Brand campaigns never work in the short term</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q3" value="1"><span>Much of a brand campaign's effect on sales can come months later</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q3" value="2"><span>TV data takes six weeks to arrive</span></label><label class="opt"><input type="radio" autocomplete="off" name="skills-metrics-and-experiments-measuring-marketing-q3" value="3"><span>Short reads always overstate results</span></label></fieldset><p class="q-feedback" aria-live="polite" hidden></p><details class="q-answer"><summary>Show answer</summary><p><strong>Much of a brand campaign's effect on sales can come months later.</strong> Brand building works through memory over time, so part of the payoff falls outside a short window.</p></details></li></ol></section>
+<section class="lesson-done" aria-label="Finish this lesson">
+  <button type="button" class="btn big" data-mark-done="skills/metrics-and-experiments/measuring-marketing">Mark as read</button>
+  <details class="note-box"><summary>Add a note</summary>
+    <label class="sr-only" for="note">Your note on this lesson</label>
+    <textarea id="note" rows="4" data-note="skills/metrics-and-experiments/measuring-marketing" placeholder="What do you want to remember?"></textarea>
+    <p class="meta" data-note-status>Saved in this browser.</p>
+  </details>
+</section>
+    <section class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol><li id="src-1">Blake, Nosko and Tadelis (eBay Research Labs), <a href="https://www.nber.org/papers/w20171" target="_blank" rel="noopener">Consumer heterogeneity and paid search effectiveness: a large scale field experiment</a>, NBER working paper (2014)</li><li id="src-2">IPA, <a href="https://ipa.co.uk/effworks/effworks-global-2021/day-4/ipa-brand-stories-on-film-diageo/" target="_blank" rel="noopener">IPA brand stories on film: Diageo</a>, EffWorks Global 2021</li><li id="src-3">Ye, Sinn, Li and Jiao, <a href="https://research.google/pubs/meridian-geox-an-open-source-framework-for-precision-and-efficiency-in-geo-experiments/" target="_blank" rel="noopener">Meridian GeoX: an open-source framework for precision and efficiency in geo experiments</a>, Google Research (2026)</li><li id="src-4">Google, <a href="https://blog.google/products/ads-commerce/meridian-marketing-mix-model-open-to-everyone/" target="_blank" rel="noopener">Meridian is now available to everyone</a> (Jan 2025)</li><li id="src-5">Apple Developer, <a href="https://developer.apple.com/app-store/user-privacy-and-data-use/" target="_blank" rel="noopener">User privacy and data use</a></li><li id="src-6">Google Ads Help, <a href="https://support.google.com/google-ads/answer/13427716" target="_blank" rel="noopener">First click, linear, time decay and position-based attribution models are going away</a> (Apr 2023)</li><li id="src-7">IPA, <a href="https://ipa.co.uk/knowledge/ipa-blog/the-next-chapter-for-the-long-and-the-short-of-it/" target="_blank" rel="noopener">The next chapter for The Long and the Short of It</a> (Sep 2023)</li><li id="src-8">Kantar, <a href="https://www.kantar.com/Inspiration/Brands/Short-term-growth-long-term-gains" target="_blank" rel="noopener">Short-term growth, long-term gains: can you really have both?</a> (Sep 2025)</li></ol></section>
+    <nav class="pager" aria-label="Next and previous"><a class="prev" href="running-an-ab-test.html"><span class="label">Previous</span>Running an A/B test</a><a class="next" href="should-we-ship-it.html"><span class="label">Next</span>Reading a result: should we ship it?</a></nav>
+  </div>
+  <aside class="item-side c-neutral" aria-label="Metrics &amp; experiments">
+    <p class="side-h"><a href="../metrics-and-experiments.html">Skill module: Metrics &amp; experiments</a></p>
+    <ol><li class=""><a href="north-star-and-inputs.html" data-item="skills/metrics-and-experiments/north-star-and-inputs"><span class="ck" aria-hidden="true"></span><span class="num">1</span> The north star and what moves it</a></li><li class=""><a href="pick-the-metric.html" data-item="skills/metrics-and-experiments/pick-the-metric"><span class="ck" aria-hidden="true"></span><span class="num">2</span> Pick the metric for the question</a></li><li class=""><a href="funnels-and-retention.html" data-item="skills/metrics-and-experiments/funnels-and-retention"><span class="ck" aria-hidden="true"></span><span class="num">3</span> Funnels and retention: user funnels and purchase funnels</a></li><li class=""><a href="measuring-a-launch.html" data-item="skills/metrics-and-experiments/measuring-a-launch"><span class="ck" aria-hidden="true"></span><span class="num">4</span> Measuring a launch</a></li><li class=""><a href="running-an-ab-test.html" data-item="skills/metrics-and-experiments/running-an-ab-test"><span class="ck" aria-hidden="true"></span><span class="num">5</span> Running an A/B test</a></li><li class="on"><a href="measuring-marketing.html" data-item="skills/metrics-and-experiments/measuring-marketing" aria-current="page"><span class="ck" aria-hidden="true"></span><span class="num">6</span> Measuring marketing: holdouts, geo tests and mix models</a></li><li class=""><a href="should-we-ship-it.html" data-item="skills/metrics-and-experiments/should-we-ship-it"><span class="ck" aria-hidden="true"></span><span class="num">7</span> Reading a result: should we ship it?</a></li><li class=""><a href="cheat-sheet.html" data-item="skills/metrics-and-experiments/cheat-sheet"><span class="ck" aria-hidden="true"></span><span class="num">8</span> Cheat sheet: metrics and experiments on one page</a></li><li class=""><a href="drill-one-number-for-the-brand.html" data-item="skills/metrics-and-experiments/one-number-for-the-brand"><span class="ck" aria-hidden="true"></span><span class="num">D1</span> One number for the brand</a></li><li class=""><a href="drill-did-the-ad-work.html" data-item="skills/metrics-and-experiments/did-the-ad-work"><span class="ck" aria-hidden="true"></span><span class="num">D2</span> Did the ad work?</a></li><li class=""><a href="drill-design-the-skip-test.html" data-item="skills/metrics-and-experiments/design-the-skip-test"><span class="ck" aria-hidden="true"></span><span class="num">D3</span> Design the skip test</a></li><li class=""><a href="drill-ship-it-or-not.html" data-item="skills/metrics-and-experiments/ship-it-or-not"><span class="ck" aria-hidden="true"></span><span class="num">D4</span> Ship it or not?</a></li><li class=""><a href="drill-last-launch-next-launch.html" data-item="skills/metrics-and-experiments/last-launch-next-launch"><span class="ck" aria-hidden="true"></span><span class="num">D5</span> Last launch, next launch</a></li><li class=""><a href="drill-pick-the-headline.html" data-item="skills/metrics-and-experiments/pick-the-headline"><span class="ck" aria-hidden="true"></span><span class="num">D6</span> Pick the headline</a></li></ol>
+  </aside>
+</div>
+</main>
+<footer class="hub-foot">
+  <p>Built by <a href="https://vanessagershbein.com">Vanessa Gershbein</a>. Lessons are drafted with AI help and edited by her. Small numbers in the text point to the sources at the bottom of each page.</p>
+  <p>Your progress is saved in this browser only.</p>
+</footer>
+</div>
+<script src="../../assets/hub-data.js?v=cb8a8fde"></script>
+<script src="../../assets/app.js?v=cb8a8fde"></script>
+</body>
+</html>

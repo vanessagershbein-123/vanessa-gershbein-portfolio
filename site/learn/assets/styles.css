@@ -514,3 +514,27 @@ details.coming summary { cursor: pointer; font-weight: 600; color: var(--muted);
 figure.is-reading, .table-wrap.is-reading, summary.is-reading { box-shadow: 0 0 0 .35rem var(--accent-wash); }
 @media (prefers-reduced-motion: reduce) { .is-reading { transition: none; } }
 @media print { .listen { display: none; } .is-reading { background: none; box-shadow: none; } }
+
+/* Practice pop-ups: a button in the lesson opens practice questions in a dialog */
+.practice { margin-top: .25rem; }
+.btn.practice-open { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .65rem; background: var(--accent-wash); border-color: transparent; color: var(--accent-ink); }
+.btn.practice-open:hover { background: var(--paper); border-color: var(--accent); }
+.practice-count { font-weight: 500; font-size: .85rem; color: var(--muted); }
+.practice-dialog { padding: 0; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); width: min(40rem, calc(100% - 32px)); max-width: none; max-height: min(86vh, 48rem); overflow: hidden; box-shadow: 0 18px 50px rgba(24, 26, 32, .18); }
+.practice-dialog::backdrop { background: rgba(24, 26, 32, .45); }
+.practice-box { display: flex; flex-direction: column; max-height: min(86vh, 48rem); }
+.practice-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem .9rem .8rem 1.25rem; border-bottom: 1px solid var(--rule); }
+.practice-head h2 { font-size: 1.2rem; margin: 0; }
+.practice-close { font: inherit; font-size: 1.6rem; line-height: 1; width: 2.5rem; height: 2.5rem; flex: none; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
+.practice-close:hover { background: var(--wash); color: var(--ink); }
+.practice-body { max-width: none; gap: .75rem; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1.25rem max(1.4rem, env(safe-area-inset-bottom, 0px)); }
+.practice-body h3 { display: flex; align-items: center; gap: .5rem; font-size: .98rem; margin-top: .6rem; }
+.practice-body h3::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); flex: none; }
+.practice-body > p:first-child { color: var(--muted); }
+.practice-dialog[open] { animation: practice-in .22s var(--ease); }
+@keyframes practice-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .practice-dialog[open] { animation: none; } }
+@media (max-width: 640px) {
+  .practice-dialog { width: 100%; margin: auto 0 0; border-radius: 14px 14px 0 0; border-bottom: 0; }
+  .practice-dialog, .practice-box { max-height: 88vh; }
+}
