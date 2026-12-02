@@ -9,7 +9,7 @@ def public_url(filename):
     """The address Google should list for a page. Cloudflare serves pages without .html."""
     return SITE + "/" if filename == "index.html" else f"{SITE}/{filename.removesuffix('.html')}"
 
-CRUMB_NAMES = {"preview-about.html": "About me", "about.html": "About me", "career.html": "My Career", "work.html": "Selected Work", "mba.html": "At McCombs", "made.html": "What I've Made", "photography.html": "Photography", "projects.html": "Projects &amp; Builds", "kenvue.html": "Kenvue DFML Summit", "tomorrowx.html": "TomorrowX Summit", "trek.html": "Tech Trek", "camp.html": "Marketing Camp", "forte.html": "Forté Conference"}
+CRUMB_NAMES = {"preview-about.html": "About me", "about.html": "About me", "career.html": "My Career", "work.html": "Selected Work", "mba.html": "At McCombs", "made.html": "What I've Made", "photography.html": "Photography", "projects.html": "Projects &amp; Builds", "yellowbird.html": "Yellowbird Founder Talk", "kenvue.html": "Kenvue DFML Summit", "tomorrowx.html": "TomorrowX Summit", "trek.html": "Tech Trek", "camp.html": "Marketing Camp", "forte.html": "Forté Conference"}
 DESCRIPTIONS = {
     "index.html": "Vanessa Gershbein: six years figuring out why people choose what they choose. MBA candidate at UT Austin McCombs, looking for a summer 2027 marketing role.",
     "about.html": "Step inside Vanessa Gershbein's head: West Coast raised, East Coast trained, now at UT Austin McCombs.",
@@ -20,6 +20,7 @@ DESCRIPTIONS = {
     "photography.html": "Vanessa Gershbein's film photography, and the Brooklyn gallery show that raised $1,000+ for an after-school art program.",
     "projects.html": "Projects and builds by Vanessa Gershbein: this website, resin jewelry, and volunteering.",
     "kenvue.html": "What Vanessa Gershbein learned at Kenvue's Developing Future Marketing Leaders Summit about the tensions in brand management.",
+    "yellowbird.html": "Yellowbird co-founder George Milton's hot takes on brand, innovation, retail, and fundraising, recapped by Vanessa Gershbein.",
     "tomorrowx.html": "Vanessa Gershbein on the money and tensions behind the AI build-out, from TomorrowX Summit in Austin.",
     "trek.html": "What Vanessa Gershbein learned on the McCombs Tech Trek.",
     "camp.html": "What Vanessa Gershbein learned about insight at McCombs Marketing Camp.",
@@ -622,6 +623,7 @@ page("mba.html", "Vanessa at McCombs", "mba", body="""
 <section class="proj-section recaps" aria-labelledby="trek-h">
   <h2 id="trek-h"><span class="dot" style="--c:var(--cobalt)"></span>What I'm learning</h2>
   <div class="proj-grid fit">
+    <a class="proj-card trek-link" href="yellowbird.html" style="--c:var(--cobalt)"><span class="when">Yellowbird Founder Talk · Dec 1, 2026</span><h3>Hot takes from Yellowbird's founder</h3><p>George Milton on why a brand for everybody goes nowhere, why a new flavor isn't innovation, and why most opportunities should be a no.</p><span class="go">Read the recap →</span></a>
     <a class="proj-card trek-link" href="tomorrowx.html" style="--c:var(--cobalt)"><span class="when">TomorrowX Summit · Nov 17 – 18, 2026</span><h3>Is the AI boom built on borrowed time?</h3><p>The financial tensions behind the AI boom, from bubble fears and chip depreciation to who pays for the power.</p><span class="go">Read the recap →</span></a>
     <a class="proj-card trek-link" href="kenvue.html" style="--c:var(--cobalt)"><span class="when">Kenvue DFML Summit · Nov 4 – 5, 2026</span><h3>What Kenvue taught me about the tensions in brand management</h3><p>Two days at Kenvue's Developing Future Marketing Leaders Summit, and the tradeoffs every brand manager learns to balance.</p><span class="go">Read the recap →</span></a>
     <a class="proj-card trek-link" href="trek.html" style="--c:var(--cobalt)"><span class="when">Tech Trek · Sept 24 – 25, 2026</span><h3>What I learned on the McCombs Tech Trek</h3><p>Two days with Adobe, Visa, Google, and more, and what shifted in how I think about marketing.</p><span class="go">Read the recap →</span></a>
@@ -765,6 +767,51 @@ page("kenvue.html", "Kenvue DFML Summit · Vanessa Gershbein", "mba", back=("mba
     <p>One team walked us through a music festival activation for a pain-relief brand: recharge kits, a lounge with samples and phone charging, and recovery tools for tired legs. The best feedback came from festival-goers who said the brand being there made sense. Their lesson was to start with a business problem and a real consumer tension before picking a cool execution.</p>
 
     <p>My favorite moment was a leader who called herself a steel umbrella: she takes the pressure from above and the heat for her team's calls, so they can take smart risks. Thank you to the DFML team and every Kenvue and Kimberly-Clark leader who gave us their time and such honest answers!</p>
+  </div>
+</article>
+""")
+
+# ---------- YELLOWBIRD BLOG ----------
+page("yellowbird.html", "Yellowbird Founder Talk · Vanessa Gershbein", "mba", back=("mba.html", "Back to At McCombs"), body="""
+<article class="blog">
+  <header class="page-title">
+    <h1>Hot takes from <span class="hl">Yellowbird's founder</span></h1>
+    <p class="meta">CPG Club &amp; Graduate Entrepreneurship Network · Dec 1, 2026</p>
+  </header>
+
+  <figure class="trek-hero"><img src="images/yellowbird-talk.jpg" alt="George Milton speaking to a McCombs classroom under two screens showing the Yellowbird logo and a row of sauce bottles, with the event's student host standing beside him" width="1158" height="830"></figure>
+
+  <div class="post">
+    <p class="hook">Yellowbird got into Whole Foods because they cared enough to stay close to the consumer.</p>
+    <p><img class="wrap-img right" src="images/yellowbird-flyer.jpg" alt="Event flyer: Yellowbird co-founder George Milton, presented by the CPG Club and Graduate Entrepreneurship Network, Tuesday, December 1 at 4 PM in RRH 3.402" width="800" height="1200">You might ask what I mean by that. Well, co-founder George Milton put his cell number on every bottle so any customer could call him with questions or problems, because he wanted to stay close to the community buying his sauce.</p>
+    <p>One day the person who called was the Whole Foods regional buyer. She had been seeing the sauce everywhere. Yellowbird was sold in only five places in Austin, and they happened to be her team's lunch spots. She offered to try it in four stores. George needed three to six months to get the certifications, and when he finally called back, she told him it would be forty.</p>
+    <p>That's how a sauce George and his partner Erin Link started from 150 habanero plants got into Whole Foods, where it later became the number one hot sauce brand. George told the story on December 1 at a McCombs talk hosted by the CPG Club and Graduate Entrepreneurship Network. It was the sweetest story of the afternoon. Most of the rest was hot takes.</p>
+
+    <h2>A brand for everybody goes nowhere</h2>
+    <p>George said starting with a product for everybody is "a great way to spend a bunch of money going nowhere." His version was a thousand true fans. In the early days he sold bottles out of his car behind a bar, and he asked those customers why they'd meet a stranger in a dark parking lot when any grocery store sold hot sauce. He figures their answers were worth about $100,000 of free market research.</p>
+    <p>After six years in survey research, that's the part that got me. A survey tells you what people say they'd buy. A parking-lot meetup tells you what they'll go out of their way to do. When people asked why Yellowbird didn't just copy Tabasco, his answer was simple: "Tabasco already did it."</p>
+
+    <h2>A new flavor isn't innovation</h2>
+    <p>George thinks most people don't know what innovation means. Habanero mixed with bananas is still hot sauce, in his view. Yellowbird's innovation was walking into a category everyone called saturated with a brand that put produce and customers first. Erin built it around approachability, because most hot sauce felt like a dare, and a student in the room said that's exactly why she buys it! Even new flavors were tested the cheap way. George made batches of about 1,000 bottles and took them to hot sauce festivals, and only the ones people asked for again came back, which costs far less than launching a market-research idea into a thousand Krogers.</p>
+    <div class="quiz" data-answer="2">
+      <p class="quiz-q">Quick guess. Which ingredient did George call the hardest part of scaling Yellowbird's habanero sauce?</p>
+      <div class="quiz-opts"><button type="button" data-pick="1">Vinegar</button><button type="button" data-pick="2">Carrots</button><button type="button" data-pick="3">Garlic</button></div>
+      <p class="quiz-result"><strong class="quiz-verdict"></strong> Carrots! They're the first ingredient, which is why the sauce is orange. Keeping fresh carrots and peppers in supply all year, and stewing that many carrots, took a lot of equipment and engineering. He called it one of the biggest headaches of his life.</p>
+    </div>
+    <script src="quiz.js" defer></script>
+
+    <h2>Most opportunities should be a no</h2>
+    <p>In 2018 Yellowbird launched regionally at Walmart, a year before going national at Whole Foods, and ended up with the same bottle on two shelves across town at prices $2 or $3 apart. Then came nine Bed Bath &amp; Beyond stores in New Jersey, a deal he called ridiculous. His rule now is that "inbounds are probably a no unless it was something you already had on your list." He went further, too: "never go someplace where they're not begging you to go."</p>
+
+    <h2>Raising money "sucks"</h2>
+    <p>When the host asked about investors, his first answer was "It sucks, don't do it. Just kidding." Then he admitted it really does suck. A national retail launch can cost $1,000 to $2,000 per store, so most CPG founders need outside money, but once you have investors and a board, you've hired yourself a new boss. His advice is to prove demand first with twenty local stores or a TikTok following, then raise. He digs into that math on his podcast, <a href="https://www.buzzsprout.com/2556420" target="_blank" rel="noopener">Gross to Net</a>.</p>
+
+    <h2>Big brands are behind on AI shopping</h2>
+    <p>If he were starting a brand today, he wouldn't go retail first. TikTok and AI shopping agents are still cheap to optimize for, and the big players haven't figured them out. If Claude recommends Miracle Whip, he said, it's because the brand has been around forever, not because anyone optimized for it.</p>
+
+    <figure class="trek-hero"><img src="images/yellowbird-group.jpg" alt="George Milton with a group of McCombs MBA students in front of the Yellowbird slide after the talk" width="1024" height="768" loading="lazy"></figure>
+
+    <p>What surprised me most is that Yellowbird never pitched its way into Whole Foods. The buyer found the sauce at lunch, the same way every other fan had, and all George had to do was answer the phone. Thank you to George for being so candid, and to the CPG Club and Graduate Entrepreneurship Network for bringing him in!</p>
   </div>
 </article>
 """)
