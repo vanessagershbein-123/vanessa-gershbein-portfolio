@@ -646,6 +646,7 @@
     var queue = [], total = 0, got = 0, flipped = false, cur = null;
     var card = $('[data-flash-card]', box), stage = $('[data-flash-stage]', box), done = $('[data-flash-done]', box);
     var bGot = $('[data-flash-got]', box), bAgain = $('[data-flash-again]', box), live = $('[data-flash-live]', box);
+    var bShow = $('[data-flash-show]', box);
     var cbRev = $('[data-flash-reverse]', box), cbOnly = $('[data-flash-only]', box);
 
     function inDeck(c) { return deck === 'all' || c.p.indexOf('all') >= 0 || c.p.indexOf(deck) >= 0; }
@@ -669,7 +670,10 @@
       card.classList.toggle('is-flipped', flipped);
       $('[data-face="front"]', card).setAttribute('aria-hidden', flipped ? 'true' : 'false');
       $('[data-face="back"]', card).setAttribute('aria-hidden', flipped ? 'false' : 'true');
-      bGot.disabled = bAgain.disabled = !flipped;
+      // Before the flip there's one button, Show answer; after it, the two sorting buttons.
+      // (Disabled sorting buttons looked broken, so they stay out of the way until they work.)
+      bShow.hidden = flipped;
+      bGot.hidden = bAgain.hidden = !flipped;
       if (cur) {
         var showTerm = flipped === rev;
         card.setAttribute('aria-label', (showTerm ? 'Term: ' + cur.t : 'Definition: ' + cur.d) + (flipped ? '' : '. Press to flip.'));
@@ -725,6 +729,11 @@
     }
 
     card.addEventListener('click', function () { if (cur) face(!flipped); });
+    bShow.addEventListener('click', function () {
+      if (!cur) return;
+      face(true);
+      bGot.focus({ preventScroll: true });   // Show answer just disappeared, so keep keyboard focus nearby
+    });
     bGot.addEventListener('click', function () { sort(true); });
     bAgain.addEventListener('click', function () { sort(false); });
     $$('[data-deck]', box).forEach(function (b) {
