@@ -365,7 +365,9 @@ table.glossary td .meta { display: block; margin-top: .25rem; }
 .flash { margin: 1.5rem 0 2.5rem; padding: 1.25rem 1.25rem 1rem; background: var(--wash); border-radius: var(--radius); }
 .flash-head h2 { margin: 0; font-family: var(--display); font-size: 1.35rem; line-height: 1.25; }
 .flash-known { margin: .25rem 0 0; color: var(--muted); font-size: .92rem; }
-.deck-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+.deck-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .9rem; }
+.deck-row + .deck-row { margin-top: .5rem; }
+.deck-label { width: 3.25rem; flex: none; font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .deck-btn { font: inherit; font-size: .88rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink); cursor: pointer; transition: background .15s, border-color .15s; }
 .deck-btn:hover { border-color: var(--muted); }
 .deck-btn .n { color: var(--muted); font-weight: 500; margin-left: .15rem; }

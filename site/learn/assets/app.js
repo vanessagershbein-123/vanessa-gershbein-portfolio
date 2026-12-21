@@ -642,6 +642,7 @@
     var pref = S.gl;
     if (!pref.k || typeof pref.k !== 'object') pref.k = {};
     var deck = $('[data-deck="' + pref.deck + '"]', box) ? pref.deck : 'all';
+    var level = $('[data-level="' + pref.level + '"]', box) ? pref.level : 'any';
     var rev = !!pref.rev, only = !!pref.only;
     var queue = [], total = 0, got = 0, flipped = false, cur = null;
     var card = $('[data-flash-card]', box), stage = $('[data-flash-stage]', box), done = $('[data-flash-done]', box);
@@ -649,8 +650,19 @@
     var bShow = $('[data-flash-show]', box);
     var cbRev = $('[data-flash-reverse]', box), cbOnly = $('[data-flash-only]', box);
 
-    function inDeck(c) { return deck === 'all' || c.p.indexOf('all') >= 0 || c.p.indexOf(deck) >= 0; }
+    function inPath(c) { return deck === 'all' || c.p.indexOf('all') >= 0 || c.p.indexOf(deck) >= 0; }
+    function atLevel(c, lv) { return lv === 'any' || c.l === lv.charAt(0); }   // cards carry l: 'e' (easy) or 'h' (hard)
+    function inDeck(c) { return inPath(c) && atLevel(c, level); }
     function deckCards() { return CARDS.filter(inDeck); }
+    function paintLevels() {
+      // Level counts follow the chosen path, so "Hard 98" means hard terms in that path.
+      var inP = CARDS.filter(inPath);
+      $$('[data-level]', box).forEach(function (b) {
+        var lv = b.getAttribute('data-level');
+        b.setAttribute('aria-pressed', lv === level ? 'true' : 'false');
+        $('[data-level-n]', b).textContent = inP.filter(function (c) { return atLevel(c, lv); }).length;
+      });
+    }
     function shuffle(a) {
       for (var i = a.length - 1; i > 0; i--) { var r = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[r]; a[r] = x; }
       return a;
@@ -710,6 +722,7 @@
       if (only) list = list.filter(function (c) { return !pref.k[c.t]; });
       queue = shuffle(list.slice()); total = queue.length; got = 0;
       $$('[data-deck]', box).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-deck') === deck ? 'true' : 'false'); });
+      paintLevels();
       cbRev.checked = rev; cbOnly.checked = only;
       paintKnown();
       paintCard();
@@ -738,6 +751,9 @@
     bAgain.addEventListener('click', function () { sort(false); });
     $$('[data-deck]', box).forEach(function (b) {
       b.addEventListener('click', function () { deck = pref.deck = b.getAttribute('data-deck'); save(); start(); });
+    });
+    $$('[data-level]', box).forEach(function (b) {
+      b.addEventListener('click', function () { level = pref.level = b.getAttribute('data-level'); save(); start(); });
     });
     cbRev.addEventListener('change', function () { rev = pref.rev = cbRev.checked; save(); if (cur) paintCard(); });
     cbOnly.addEventListener('change', function () { only = pref.only = cbOnly.checked; save(); start(); });
