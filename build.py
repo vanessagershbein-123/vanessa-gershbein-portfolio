@@ -9,7 +9,7 @@ def public_url(filename):
     """The address Google should list for a page. Cloudflare serves pages without .html."""
     return SITE + "/" if filename == "index.html" else f"{SITE}/{filename.removesuffix('.html')}"
 
-CRUMB_NAMES = {"preview-about.html": "About me", "about.html": "About me", "career.html": "My Career", "work.html": "Selected Work", "mba.html": "At McCombs", "made.html": "What I've Made", "photography.html": "Photography", "projects.html": "Projects &amp; Builds", "yellowbird.html": "Yellowbird Founder Talk", "kenvue.html": "Kenvue DFML Summit", "tomorrowx.html": "TomorrowX Summit", "trek.html": "Tech Trek", "camp.html": "Marketing Camp", "forte.html": "Forté Conference"}
+CRUMB_NAMES = {"preview-about.html": "About me", "about.html": "About me", "career.html": "My Career", "work.html": "Selected Work", "mba.html": "At McCombs", "made.html": "What I've Made", "photography.html": "Photography", "projects.html": "Projects &amp; Builds", "pterrys.html": "P. Terry's Founders Talk", "yellowbird.html": "Yellowbird Founder Talk", "kenvue.html": "Kenvue DFML Summit", "tomorrowx.html": "TomorrowX Summit", "trek.html": "Tech Trek", "camp.html": "Marketing Camp", "forte.html": "Forté Conference"}
 DESCRIPTIONS = {
     "index.html": "Vanessa Gershbein: six years figuring out why people choose what they choose. MBA candidate at UT Austin McCombs, looking for a summer 2027 marketing role.",
     "about.html": "Step inside Vanessa Gershbein's head: West Coast raised, East Coast trained, now at UT Austin McCombs.",
@@ -20,6 +20,7 @@ DESCRIPTIONS = {
     "photography.html": "Vanessa Gershbein's film photography, and the Brooklyn gallery show that raised $1,000+ for an after-school art program.",
     "projects.html": "Projects and builds by Vanessa Gershbein: this website, resin jewelry, and volunteering.",
     "kenvue.html": "What Vanessa Gershbein learned at Kenvue's Developing Future Marketing Leaders Summit about the tensions in brand management.",
+    "pterrys.html": "What P. Terry's founders Kathy and Patrick Terry taught Vanessa Gershbein about building giving back into a business model.",
     "yellowbird.html": "Yellowbird co-founder George Milton's hot takes on brand, innovation, retail, and fundraising, recapped by Vanessa Gershbein.",
     "tomorrowx.html": "Vanessa Gershbein on the money and tensions behind the AI build-out, from TomorrowX Summit in Austin.",
     "trek.html": "What Vanessa Gershbein learned on the McCombs Tech Trek.",
@@ -623,6 +624,7 @@ page("mba.html", "Vanessa at McCombs", "mba", body="""
 <section class="proj-section recaps" aria-labelledby="trek-h">
   <h2 id="trek-h"><span class="dot" style="--c:var(--cobalt)"></span>What I'm learning</h2>
   <div class="proj-grid fit">
+    <a class="proj-card trek-link" href="pterrys.html" style="--c:var(--cobalt)"><span class="when">Nonprofit Board Fellows · Dec 2, 2026</span><h3>When giving back is the business model</h3><p>P. Terry's founders on caring for employees first, giving away the busiest day, and locking their values into the company.</p><span class="go">Read the recap →</span></a>
     <a class="proj-card trek-link" href="yellowbird.html" style="--c:var(--cobalt)"><span class="when">Yellowbird Founder Talk · Dec 1, 2026</span><h3>Hot takes from Yellowbird's founder</h3><p>George Milton on why a brand for everybody goes nowhere, why a new flavor isn't innovation, and why most opportunities should be a no.</p><span class="go">Read the recap →</span></a>
     <a class="proj-card trek-link" href="tomorrowx.html" style="--c:var(--cobalt)"><span class="when">TomorrowX Summit · Nov 17 – 18, 2026</span><h3>Is the AI boom built on borrowed time?</h3><p>The financial tensions behind the AI boom, from bubble fears and chip depreciation to who pays for the power.</p><span class="go">Read the recap →</span></a>
     <a class="proj-card trek-link" href="kenvue.html" style="--c:var(--cobalt)"><span class="when">Kenvue DFML Summit · Nov 4 – 5, 2026</span><h3>What Kenvue taught me about the tensions in brand management</h3><p>Two days at Kenvue's Developing Future Marketing Leaders Summit, and the tradeoffs every brand manager learns to balance.</p><span class="go">Read the recap →</span></a>
@@ -811,6 +813,51 @@ page("yellowbird.html", "Yellowbird Founder Talk · Vanessa Gershbein", "mba", b
     <figure class="trek-hero"><img src="images/yellowbird-group.jpg" alt="George Milton with a group of McCombs MBA students in front of the Yellowbird slide after the talk" width="1024" height="520" loading="lazy"></figure>
 
     <p>What surprised me most is that Yellowbird never pitched its way into Whole Foods. The buyer found the sauce at lunch, the same way every other fan had, and all George had to do was answer the phone. Thank you to George for being so candid, and to the CPG Club and Graduate Entrepreneurship Network for bringing him in!</p>
+  </div>
+</article>
+""")
+
+# ---------- P. TERRY'S BLOG ----------
+page("pterrys.html", "P. Terry's at Board Fellows · Vanessa Gershbein", "mba", back=("mba.html", "Back to At McCombs"), body="""
+<article class="blog">
+  <header class="page-title">
+    <h1>When giving back is the <span class="hl">business model</span></h1>
+    <p class="meta">Nonprofit Board Fellows Winter Showcase · Dec 2, 2026</p>
+  </header>
+
+  <figure class="trek-hero"><img src="images/pterrys-stage.jpg" alt="Kathy Terry speaking on stage next to Patrick Terry and the two student moderators, under a slide reading A Conversation on Significance Driving Success" width="1600" height="1200"></figure>
+
+  <div class="post">
+    <p class="hook">At P. Terry's, the generosity came first and the profit followed.</p>
+    <p>In July 2025, six days after the Hill Country floods, lines at some P. Terry's stretched two miles. One man paid for his lunch, waited an hour or two for it, then handed his ticket to another customer. He just wanted to be part of it. That day, all of the profit was going to the community.</p>
+    <p>I heard that story in Rowling Hall on December 2. Most of my first semester at McCombs has been about making money: break-even math, price promotions, how much a new product cannibalizes the old one. Kathy and Patrick Terry spent the night explaining that their burger chain grew out of taking care of people first.</p>
+    <p>The night was the <a href="https://www.mccombs.utexas.edu/graduate/mba/explore-mba-programs/golub-capital-board-fellows/" target="_blank" rel="noopener">Nonprofit Board Fellows</a> Winter Showcase, which honored this year's Fellows and their nonprofit boards. I start as a Fellow in January. The Terrys opened the first <a href="https://pterrys.com/" target="_blank" rel="noopener">P. Terry's Burger Stand</a> at South Lamar and Barton Springs in 2005, and today there are 38. It was my second founder talk in two days, after <a href="yellowbird.html">Yellowbird's George Milton</a> the night before.</p>
+    <figure class="trek-hero"><img src="images/pterrys-flyer.jpg" alt="Event flyer for the Nonprofit Board Fellows Winter Showcase, featuring a conversation with P. Terry's co-founders Kathy and Patrick Terry" width="1084" height="725" loading="lazy"></figure>
+
+    <h2>It started with the people at the counter</h2>
+    <p>Kathy said they never had a business plan. After their first day open she was exhausted, and she told Patrick that "if we're gonna have any success, it was gonna be dependent on all of those employees showing up the next day." Most of what P. Terry's is known for grew out of that. When one employee's car broke down and he couldn't get to work, they lent him the money to fix it, and that turned into an interest-free loan program that still runs today. After Kathy saw an employee named Rosario head home on her birthday, every employee started getting a birthday cake.</p>
+    <p>Each one started as a fix for a problem the Terrys could see because they were behind the counter every day. In my classes, benefits usually show up as a cost to manage, but for the Terrys they were how the restaurant stayed open.</p>
+    <p>Sometimes the payoff is a person. Victoria's first job at P. Terry's was cleaning the dining room. She worked her way up to area director over about 11 stores and now works in accounting. About her, Kathy said, "that doesn't show up on the financial statement, but oh my God, do you feel it?"</p>
+
+    <h2>Give away the busiest day, on purpose</h2>
+    <p>One Saturday every quarter, P. Terry's gives all of that day's profit to a local nonprofit. Kathy got the idea from a table tent at another restaurant offering a percentage of one night's profits, and Patrick's answer was to pick the busiest day of the week and give all of it. He admitted he once suggested skipping a tough quarter, and Kathy reminded him they'd made a commitment. So the money goes into the budget like any other cost, and a bad quarter can't cancel it.</p>
+    <div class="quiz" data-answer="3">
+      <p class="quiz-q">Quick guess. How much have P. Terry's Giving Back Days donated so far?</p>
+      <div class="quiz-opts"><button type="button" data-pick="1">About $300,000</button><button type="button" data-pick="2">About $1 million</button><button type="button" data-pick="3">Over $3 million</button></div>
+      <p class="quiz-result"><strong class="quiz-verdict"></strong> Over $3 million! Kathy said they passed that mark just last quarter, one Saturday at a time.</p>
+    </div>
+    <script src="quiz.js" defer></script>
+    <p>After the Hill Country floods they added an extra Giving Back Day, the one with the two-mile lines. Kathy doesn't even like calling it giving: "I think we get just as much in return as we give."</p>
+
+    <h2>Lock it in so it outlives you</h2>
+    <p><img class="wrap-img right" src="images/pterrys-slide.jpg" alt="A P. Terry's sign, shown on the event slide, telling customers that eating there supports employee profit sharing and long-term employee ownership" width="580" height="840" loading="lazy">About ten years ago, the Terrys turned down an offer to sell. In June 2026 they announced an employee ownership trust instead, along with profit sharing for employees. The trust lets them sell their equity slowly while writing their values into the company: stay independent, give back, take care of employees, keep the food affordable. That way, Kathy said, a future CEO can't come in and "cut wages and start serving frozen french fries." There's even a sign at the restaurants now telling customers their burger supports employee ownership. Every exit I'd studied was about what the founders take out. This one was about what stays in.</p>
+
+    <h2>Inventory your access</h2>
+    <p>When someone asked what MBA students can do before we have money to give, Kathy told us to "inventory your access": the rooms we can walk into, what we know, who we could introduce someone to. That's how I'm going into January. I won't be writing big checks, but I can bring time, six years of customer research, and the network McCombs gives me. If I ever run a company of my own, I want the giving built into the model from the first day, not added once there's money left over.</p>
+
+    <figure class="trek-hero"><img src="images/pterrys-room.jpg" alt="The Rowling Hall auditorium during the conversation, with the audience in the foreground and Kathy and Patrick Terry on stage with the moderators" width="1200" height="1600" loading="lazy"></figure>
+
+    <p>Kathy likes to tell her team, "we're in the human connection business. We actually just happen to sell good burgers." After a semester of margin math, I needed to hear that! Thank you to Kathy and Patrick, to co-presidents Austen Anderson and Andrew Orr for moderating, to Nonprofit Board Fellows at Texas McCombs, and to the Family Enterprise Club, Food &amp; Beverage Club and Graduate Entrepreneurship Network. See you in January!</p>
   </div>
 </article>
 """)
