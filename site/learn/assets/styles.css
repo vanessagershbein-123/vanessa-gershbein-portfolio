@@ -54,7 +54,7 @@ p { margin: 0; text-wrap: pretty; }
 .muted { color: var(--muted); }
 .wrap { max-width: 74rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 2rem; }
 @media (min-width: 700px) { .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); } }
-main { display: grid; gap: 3rem; padding-bottom: 3.5rem; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-bottom: 3.5rem; }   /* minmax keeps wide tables scrolling inside their box instead of widening the page on phones */
 main > section { display: grid; gap: 1rem; min-width: 0; }
 
 /* Header and footer */
@@ -238,7 +238,7 @@ mark { background: var(--partial); color: var(--ink); padding: 0 .1em; border-ra
 @media (max-width: 900px) { .item-side { position: static; border-left: 0; border-top: 1px solid var(--rule); padding: 1.25rem 0 0; } }
 
 /* Prose */
-.prose { max-width: 70ch; display: grid; gap: 1rem; min-width: 0; }
+.prose { max-width: 70ch; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
 .prose h2 { font-size: 1.4rem; margin-top: 1.25rem; }
 .prose h3 { font-size: 1.12rem; margin-top: .5rem; }
 .prose ul, .prose ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .4rem; }
@@ -361,6 +361,35 @@ textarea { resize: vertical; line-height: 1.5; }
 table.glossary th[scope="row"] { white-space: nowrap; font-weight: 600; vertical-align: top; }
 table.glossary td { vertical-align: top; }
 table.glossary td .meta { display: block; margin-top: .25rem; }
+/* Term type tag under each term, and the "Explain more" disclosure under each definition */
+.g-type { display: block; margin-top: .2rem; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: normal; }
+table.glossary th[scope="row"] { min-width: 8rem; }
+/* On phones each glossary row stacks: term, then the definition and Explain more at full width, then where it's used */
+@media (max-width: 560px) {
+  table.glossary, table.glossary tbody, table.glossary tr, table.glossary th, table.glossary td { display: block; min-width: 0; }
+  table.glossary thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.glossary tr { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+  table.glossary th[scope="row"], table.glossary td { padding: 0; border: 0; white-space: normal; }
+  table.glossary th[scope="row"] .g-type { display: inline; margin: 0 0 0 .5rem; }
+  table.glossary td { margin-top: .3rem; }
+  table.glossary td:last-child { font-size: .8rem; color: var(--muted); }
+  table.glossary td:last-child::before { content: "Used in: "; }
+}
+.g-more { margin-top: .45rem; }
+.g-more > summary { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--accent-ink); list-style: none; }
+.g-more > summary::-webkit-details-marker { display: none; }
+.g-more > summary::before { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s var(--ease); }
+.g-more[open] > summary::before { transform: rotate(45deg); }
+.g-more > summary:hover { text-decoration: underline; }
+.g-more-body, .flash-more-panel { margin-top: .6rem; padding: .85rem 1rem; background: var(--wash); border-radius: var(--radius); font-size: .93rem; line-height: 1.55; }
+.g-more-body > :first-child, .flash-more-panel > :first-child { margin-top: 0; }
+.g-more-body p, .g-more-body ul, .flash-more-panel p, .flash-more-panel ul { margin: 0 0 .6rem; }
+.g-more-body > :last-child, .flash-more-panel > :last-child { margin-bottom: 0; }
+.g-more-body ul, .flash-more-panel ul { padding-left: 1.1rem; }
+.g-more-used { font-size: .85rem; color: var(--muted); }
+.flash-more { margin-top: .75rem; text-align: center; }
+.flash-more-btn { font: inherit; font-size: .9rem; font-weight: 600; color: var(--accent-ink); background: none; border: 0; padding: .35rem .5rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.flash-more-panel { text-align: left; background: var(--paper); border: 1px solid var(--rule); padding: 1rem 1.15rem; }
 /* Glossary flashcards */
 .flash { margin: 1.5rem 0 2.5rem; padding: 1.25rem 1.25rem 1rem; background: var(--wash); border-radius: var(--radius); }
 .flash-head h2 { margin: 0; font-family: var(--display); font-size: 1.35rem; line-height: 1.25; }

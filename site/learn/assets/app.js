@@ -643,24 +643,44 @@
     if (!pref.k || typeof pref.k !== 'object') pref.k = {};
     var deck = $('[data-deck="' + pref.deck + '"]', box) ? pref.deck : 'all';
     var level = $('[data-level="' + pref.level + '"]', box) ? pref.level : 'any';
+    var type = $('[data-type="' + pref.type + '"]', box) ? pref.type : 'any';
+    var TYPE_LABEL = {};
+    $$('[data-type]', box).forEach(function (b) { TYPE_LABEL[b.getAttribute('data-type')] = b.getAttribute('data-type-label'); });
     var rev = !!pref.rev, only = !!pref.only;
     var queue = [], total = 0, got = 0, flipped = false, cur = null;
     var card = $('[data-flash-card]', box), stage = $('[data-flash-stage]', box), done = $('[data-flash-done]', box);
     var bGot = $('[data-flash-got]', box), bAgain = $('[data-flash-again]', box), live = $('[data-flash-live]', box);
     var bShow = $('[data-flash-show]', box);
+    var moreBox = $('[data-flash-more]', box), moreBtn = $('[data-flash-more-btn]', box), morePanel = $('[data-flash-more-panel]', box);
+    function openMore(open) {
+      // The longer entry lives once on the page, under the term's row in the glossary table; copy it in when opened.
+      if (open && cur && cur.m) {
+        var src = document.getElementById('more-' + cur.m);
+        if (!src) open = false; else morePanel.innerHTML = src.innerHTML;
+      }
+      morePanel.hidden = !open;
+      moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      moreBtn.textContent = open ? 'Hide the explanation' : 'Explain more';
+    }
     var cbRev = $('[data-flash-reverse]', box), cbOnly = $('[data-flash-only]', box);
 
     function inPath(c) { return deck === 'all' || c.p.indexOf('all') >= 0 || c.p.indexOf(deck) >= 0; }
     function atLevel(c, lv) { return lv === 'any' || c.l === lv.charAt(0); }   // cards carry l: 'e' (easy) or 'h' (hard)
-    function inDeck(c) { return inPath(c) && atLevel(c, level); }
+    function ofType(c, ty) { return ty === 'any' || c.y === ty; }   // cards carry y: stats, business, marketing, cpg, tech, career
+    function inDeck(c) { return inPath(c) && atLevel(c, level) && ofType(c, type); }
     function deckCards() { return CARDS.filter(inDeck); }
     function paintLevels() {
-      // Level counts follow the chosen path, so "Hard 98" means hard terms in that path.
+      // Each row's counts follow the other choices, so "Hard 40" means hard terms in the chosen path and type.
       var inP = CARDS.filter(inPath);
       $$('[data-level]', box).forEach(function (b) {
         var lv = b.getAttribute('data-level');
         b.setAttribute('aria-pressed', lv === level ? 'true' : 'false');
-        $('[data-level-n]', b).textContent = inP.filter(function (c) { return atLevel(c, lv); }).length;
+        $('[data-level-n]', b).textContent = inP.filter(function (c) { return atLevel(c, lv) && ofType(c, type); }).length;
+      });
+      $$('[data-type]', box).forEach(function (b) {
+        var ty = b.getAttribute('data-type');
+        b.setAttribute('aria-pressed', ty === type ? 'true' : 'false');
+        $('[data-type-n]', b).textContent = inP.filter(function (c) { return ofType(c, ty) && atLevel(c, level); }).length;
       });
     }
     function shuffle(a) {
@@ -686,6 +706,9 @@
       // (Disabled sorting buttons looked broken, so they stay out of the way until they work.)
       bShow.hidden = flipped;
       bGot.hidden = bAgain.hidden = !flipped;
+      // Explain more appears only once the answer shows, and starts closed on every card.
+      moreBox.hidden = !(flipped && cur && cur.m && document.getElementById('more-' + cur.m));
+      if (!flipped) openMore(false);
       if (cur) {
         var showTerm = flipped === rev;
         card.setAttribute('aria-label', (showTerm ? 'Term: ' + cur.t : 'Definition: ' + cur.d) + (flipped ? '' : '. Press to flip.'));
@@ -695,7 +718,7 @@
       if (!queue.length) { finish(); return; }
       cur = queue[0];
       stage.hidden = false; done.hidden = true;
-      $('[data-front-label]', card).textContent = rev ? 'Definition' : 'Term';
+      $('[data-front-label]', card).textContent = (rev ? 'Definition' : 'Term') + (TYPE_LABEL[cur.y] ? ' · ' + TYPE_LABEL[cur.y] : '');
       $('[data-front-text]', card).textContent = rev ? cur.d : cur.t;
       $('[data-back-label]', card).textContent = rev ? 'Term' : 'Definition';
       $('[data-back-text]', card).textContent = rev ? cur.t : cur.d;
@@ -755,6 +778,10 @@
     $$('[data-level]', box).forEach(function (b) {
       b.addEventListener('click', function () { level = pref.level = b.getAttribute('data-level'); save(); start(); });
     });
+    $$('[data-type]', box).forEach(function (b) {
+      b.addEventListener('click', function () { type = pref.type = b.getAttribute('data-type'); save(); start(); });
+    });
+    moreBtn.addEventListener('click', function () { openMore(morePanel.hidden); });
     cbRev.addEventListener('change', function () { rev = pref.rev = cbRev.checked; save(); if (cur) paintCard(); });
     cbOnly.addEventListener('change', function () { only = pref.only = cbOnly.checked; save(); start(); });
     $('[data-flash-shuffle]', box).addEventListener('click', start);
